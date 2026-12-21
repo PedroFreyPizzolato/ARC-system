@@ -4630,8 +4630,8 @@
       out.classList.toggle('broken', info.broken);
     }
     function durInputs(o) {
-      return `<input class="w-inp" type="number" min="0" data-f="durCur" value="${o.durCur ?? ''}" title="Durabilidade atual" oninput="autosave();updateDurPen(this)">
-      <input class="w-inp" type="number" min="0" data-f="durMax" value="${o.durMax ?? ''}" title="Durabilidade máxima" oninput="autosave();updateDurPen(this)">`;
+      return `<input class="w-inp" type="number" min="0" data-f="durCur" value="${escH(o.durCur)}" title="Durabilidade atual" oninput="autosave();updateDurPen(this)">
+      <input class="w-inp" type="number" min="0" data-f="durMax" value="${escH(o.durMax)}" title="Durabilidade máxima" oninput="autosave();updateDurPen(this)">`;
     }
 
     function isEditingFocus(wrap) {
@@ -4746,8 +4746,8 @@
       if (unique.length === 0) { wrap.innerHTML = '<div class="empty-msg">Adicione implantes na aba Arsenal para detalhar aqui.</div>'; return; }
       wrap.innerHTML = unique.map(im => `
     <div class="impl-slot" style="grid-template-columns:1fr;margin-bottom:6px">
-      <div><span class="impl-lbl">${im.name}</span></div>
-      <textarea class="inp mt4" oninput="autosave()" placeholder="Detalhes, bônus, tier..." style="min-height:50px">${im.eff || ''}</textarea>
+      <div><span class="impl-lbl">${escH(im.name)}</span></div>
+      <textarea class="inp mt4" oninput="autosave()" placeholder="Detalhes, bônus, tier..." style="min-height:50px">${escH(im.eff)}</textarea>
     </div>`).join('');
     }
 
@@ -4778,7 +4778,7 @@
       </div>
       ${ex.effect && STATUS_DESC[ex.effect] ? `<div class="sk-desc mt4">${STATUS_DESC[ex.effect]}</div>` : ''}
       <div class="dot-fields mt4">
-        <div class="dot-field"><span class="dot-lbl">DURAÇÃO</span><input class="dot-inp" data-f="dur" value="${ex.dur || ''}" oninput="autosave()" style="width:120px"></div>
+        <div class="dot-field"><span class="dot-lbl">DURAÇÃO</span><input class="dot-inp" data-f="dur" value="${escH(ex.dur)}" oninput="autosave()" style="width:120px"></div>
       </div>
     </div>`).join('');
       // Restore effect selections
@@ -5324,11 +5324,11 @@
         const skills = titleSkillsHtml('titles', ti, t.skills.slice(0, nSk));
         const quests = (t.quests || []).map((q, qi) => `
       <div class="quest-row">
-        <input style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--bd);color:var(--txt-d);font-size:var(--fs-sm);outline:none;padding:2px" value="${q.desc || ''}" placeholder="Descrição da missão..." oninput="S.titles[${ti}].quests[${qi}].desc=this.value;autosave()">
+        <input style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--bd);color:var(--txt-d);font-size:var(--fs-sm);outline:none;padding:2px" value="${escH(q.desc)}" placeholder="Descrição da missão..." oninput="S.titles[${ti}].quests[${qi}].desc=this.value;autosave()">
         <div class="quest-progress">
-          <input class="quest-cur" type="number" value="${q.cur || 0}" min="0" oninput="S.titles[${ti}].quests[${qi}].cur=+this.value;renderTitles();autosave()">
+          <input class="quest-cur" type="number" value="${Number(q.cur) || 0}" min="0" oninput="S.titles[${ti}].quests[${qi}].cur=+this.value;renderTitles();autosave()">
           <span style="color:var(--txt-d)">/</span>
-          <input class="quest-tot" type="number" value="${q.total || 0}" min="0" oninput="S.titles[${ti}].quests[${qi}].total=+this.value;renderTitles();autosave()">
+          <input class="quest-tot" type="number" value="${Number(q.total) || 0}" min="0" oninput="S.titles[${ti}].quests[${qi}].total=+this.value;renderTitles();autosave()">
         </div>
         <button class="w-rem" onclick="S.titles[${ti}].quests.splice(${qi},1);renderTitles();autosave()">✕</button>
       </div>
@@ -5338,8 +5338,8 @@
         return `<div class="title-card${ev ? ' evo-' + ev : ''}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
-          <div class="title-rank rank-${t.rank}">RANK ${t.rank}</div>
-          <div class="title-name">${t.name}</div>
+          <div class="title-rank rank-${escH(t.rank)}">RANK ${escH(t.rank)}</div>
+          <div class="title-name">${escH(t.name)}</div>
           ${isS ? `<div class="evo-tool"><span class="lbl">EVOLUÇÃO (MESTRE)</span><select class="inp" style="width:auto" onchange="setTitleEvo(${ti},this.value)">${['Base', 'Evolução', 'Super Evolução'].map((n, i) => `<option value="${i}"${i === ev ? ' selected' : ''}>${n}</option>`).join('')}</select></div>` : ''}
         </div>
         <button class="w-rem" onclick="S.titles.splice(${ti},1);renderTitles();autosave()" style="font-size:25px">✕</button>
@@ -5365,17 +5365,17 @@
       wrap.innerHTML = S.inventory.map((item, i) => `
     <div class="inv-card inv-entry">
       <div class="inv-grid">
-        <input class="inp" data-f="name" value="${item.name}" oninput="autosave()" placeholder="Nome do item">
+        <input class="inp" data-f="name" value="${escH(item.name)}" oninput="autosave()" placeholder="Nome do item">
         <select class="inp" data-f="type" onchange="autosave()" style="font-size:18px">
           ${['Arma', 'Utilizável', 'Armadura', 'Munição', 'Implante', 'Artefato', 'Outro'].map(t => `<option${item.type === t ? ' selected' : ''}>${t}</option>`).join('')}
         </select>
-        <input class="inp" data-f="dmg" value="${item.dmg}" oninput="autosave()" placeholder="Dano">
+        <input class="inp" data-f="dmg" value="${escH(item.dmg)}" oninput="autosave()" placeholder="Dano">
         <select class="inp" data-f="action" onchange="autosave()" style="font-size:18px">
           ${ACTIONS_LIST.map(a => `<option${item.action === a ? ' selected' : ''}>${a}</option>`).join('')}
         </select>
-        <input class="inp" data-f="qty" value="${item.qty || 1}" oninput="autosave()" placeholder="Qtd" type="number" min="1">
+        <input class="inp" data-f="qty" value="${escH(item.qty || 1)}" oninput="autosave()" placeholder="Qtd" type="number" min="1">
       </div>
-      <textarea class="inp inv-desc" data-f="desc" oninput="autosave()" placeholder="Descrição, efeitos, notas..." rows="2">${item.desc || ''}</textarea>
+      <textarea class="inp inv-desc" data-f="desc" oninput="autosave()" placeholder="Descrição, efeitos, notas..." rows="2">${escH(item.desc)}</textarea>
       <button class="w-rem mt4" onclick="S.inventory.splice(${i},1);renderInventory();autosave()">REMOVER</button>
     </div>`).join('');
     }
@@ -5387,11 +5387,11 @@
       if ((S.relations || []).length === 0) { wrap.innerHTML = '<div class="empty-msg">Nenhuma relação registrada.</div>'; return; }
       wrap.innerHTML = S.relations.map((r, i) => `
     <div class="relation-card rel-entry">
-      <input class="inp" data-f="name" value="${r.name}" oninput="autosave()" placeholder="Nome">
+      <input class="inp" data-f="name" value="${escH(r.name)}" oninput="autosave()" placeholder="Nome">
       <select class="inp" data-f="rel" onchange="autosave()" style="font-size:18px">
         ${['Aliado', 'Neutro', 'Inimigo', 'Desconhecido', 'Rival', 'Mentor', 'Dependente'].map(t => `<option${r.rel === t ? ' selected' : ''}>${t}</option>`).join('')}
       </select>
-      <input class="inp" data-f="desc" value="${r.desc}" oninput="autosave()" placeholder="Descrição">
+      <input class="inp" data-f="desc" value="${escH(r.desc)}" oninput="autosave()" placeholder="Descrição">
       <button class="w-rem" onclick="S.relations.splice(${i},1);renderRelations();autosave()">✕</button>
     </div>`).join('');
     }

@@ -2821,6 +2821,11 @@
         // Merge fields
         const merge = ['charName', 'nivel', 'rank', 'natureza', 'hpCur', 'hpMax', 'staCur', 'staMax', 'san', 'pi', 'statusNeg', 'statusPos', 'grace', 'sin', 'titles', 'attrs'];
         merge.forEach(k => { if (pd[k] !== undefined) p[k] = pd[k]; });
+        // arc_campaigns aceita escrita sem login: número tem que ser número antes de ir para o innerHTML
+        const num = v => Number(v) || 0;
+        ['nivel', 'hpCur', 'hpMax', 'staCur', 'staMax', 'san', 'pi'].forEach(k => { p[k] = num(p[k]); });
+        ['grace', 'sin'].forEach(k => { p[k] = Object.fromEntries(Object.entries(p[k] || {}).map(([n, v]) => [n, num(v)])); });
+        if (!['C', 'B', 'A', 'S', 'Z'].includes(p.rank)) p.rank = 'C';
         p.name = pd._playerName || pd.name || p.name;
         p._lastSync = pd._lastSync;
         p._syncAge = Date.now() - pd._lastSync;

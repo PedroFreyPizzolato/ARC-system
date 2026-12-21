@@ -5,7 +5,7 @@ const path = require('node:path');
 
 // Testa a função que está na ficha, sem cópia que possa divergir.
 const html = fs.readFileSync(path.join(__dirname, '../../ARC_System_V3.html'), 'utf8');
-const src = html.match(/\/\/ \[cloudDecide:início\].*\n([\s\S]*?)\/\/ \[cloudDecide:fim\]/)[1];
+const src = html.match(/\/\/ \[cloudDecide:início\].*\r?\n([\s\S]*?)\/\/ \[cloudDecide:fim\]/)[1];
 const cloudDecide = new Function(src + 'return cloudDecide;')();
 
 const meta = (rev, dirty, uid = 'eu') => ({ uid, rev, dirty });
