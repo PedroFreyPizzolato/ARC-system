@@ -789,7 +789,9 @@ function publicar() {
     + '\nUse "Pré-visualizar" para ver o diff lado a lado.' + aviso,
     ui.ButtonSet.OK_CANCEL);
   if (resp !== ui.Button.OK) return;
-  const r = UrlFetchApp.fetch(FB_RULES_URL, {
+  // Chave secreta do banco: Configurações do projeto → Propriedades do script → FB_SECRET.
+  const secret = PropertiesService.getScriptProperties().getProperty('FB_SECRET');
+  const r = UrlFetchApp.fetch(FB_RULES_URL + (secret ? '?auth=' + encodeURIComponent(secret) : ''), {
     method: 'put', contentType: 'application/json',
     payload: JSON.stringify(out.rules), muteHttpExceptions: true,
   });

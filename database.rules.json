@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "arc_rules": { ".read": true, ".write": false },
+    "arc_campaigns": {
+      "$room": {
+        "players": {
+          ".read": true,
+          "$pid": {
+            ".write": "newData.exists()",
+            ".validate": "newData.hasChildren(['_playerName', '_lastSync'])"
+          }
+        }
+      }
+    },
+    "arc_sheets": {
+      "$uid": {
+        ".read": "auth !== null && auth.uid === $uid",
+        ".write": "auth !== null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['rev', 'json', 'at'])",
+        "rev": { ".validate": "newData.isNumber()" },
+        "json": { ".validate": "newData.isString() && newData.val().length < 6000000" },
+        "at": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

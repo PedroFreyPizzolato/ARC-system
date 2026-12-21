@@ -186,17 +186,18 @@
 
     .hdr-right {
       display: flex;
+      flex-wrap: wrap;
       gap: 12px;
       align-items: center
     }
 
-    .dot-online {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: pulse 2s infinite
+    /* Tela estreita: o login e os botões descem para baixo do nome em vez de sair da tela */
+    @media (max-width: 900px) {
+      header {
+        position: static;
+        flex-wrap: wrap;
+        gap: 12px
+      }
     }
 
     @keyframes pulse {
@@ -2435,9 +2436,10 @@
       </div>
       <div class="hdr-right">
         <div style="display:flex;gap:6px;align-items:center">
-          <div class="dot-online"></div>
-          <span style="font-family:'Share Tech Mono',monospace;font-size:17px;color:var(--green)">ONLINE</span>
+          <div class="sync-dot off" id="cloudDot"></div>
+          <span id="cloudLbl" role="status" style="font-family:'Share Tech Mono',monospace;font-size:17px">SÓ NESTE APARELHO</span>
         </div>
+        <button class="btn btn-gold btn-sm" id="cloudBtn" style="display:none" onclick="cloudBtnClick()">[ ENTRAR COM GOOGLE ]</button>
         <button class="btn btn-gold btn-sm" onclick="exportChar()" title="Baixar personagem como arquivo .json">[
           EXPORTAR ]</button>
         <label class="btn btn-blue btn-sm" style="cursor:pointer" title="Carregar personagem de um arquivo .json">[
@@ -3791,6 +3793,24 @@
       loadDOM();
       updateAll();
       setupNotesFormat();
+      collectState();
+      lastJson = JSON.stringify(S); // só edições a partir daqui contam como mudança
+      ready = true;
+      shrinkSavedPhoto();
+      cloudInit();
+    }
+
+    // Único ponto que grava a ficha. Antes de init() terminar não grava nada: a tela ainda está
+    // em branco e sobrescreveria a ficha salva.
+    let ready = false, lastJson = null;
+    function persist() {
+      if (!ready) return;
+      const json = JSON.stringify(S);
+      if (json === lastJson) return;
+      lastJson = json;
+      let ok = true;
+      try { localStorage.setItem('arc_v1', json); } catch (e) { ok = false; }
+      cloudChanged(ok);
     }
 
     function loadDOM() {
@@ -3885,7 +3905,7 @@
     function autosave() {
       // Coleta o estado imediatamente mas só persiste após parar de digitar
       collectState();
-      localStorage.setItem('arc_v1', JSON.stringify(S));
+      persist();
       // Atualiza apenas os elementos derivados que não destroem campos de texto
       updateHeader();
       updateBars();
@@ -3910,7 +3930,7 @@
 
     function saveData() {
       collectState(); updateAll();
-      localStorage.setItem('arc_v1', JSON.stringify(S));
+      persist();
       const btn = document.getElementById('saveBtn');
       btn.textContent = '[ SALVO ✓ ]'; btn.classList.add('saved');
       setTimeout(() => { btn.textContent = '[ SALVAR ]'; btn.classList.remove('saved'); }, 2000);
@@ -3918,8 +3938,12 @@
 
     function exportChar() {
       collectState();
-      const name = (S.name || 'personagem').replace(/\s+/g, '_').toLowerCase();
-      const json = JSON.stringify(S, null, 2);
+      downloadChar(JSON.stringify(S, null, 2));
+    }
+
+    function downloadChar(json, suffix) {
+      let name = 'personagem'; try { name = JSON.parse(json).name || name; } catch (e) { }
+      name = name.replace(/\s+/g, '_').toLowerCase() + (suffix ? '_' + suffix : '');
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3956,9 +3980,10 @@
           };
           S = { ...defaults, ...data };
           S.rank = validRank(S.rank);
-          localStorage.setItem('arc_v1', JSON.stringify(S));
+          persist();
           buildPericiasTable(); buildDotStacks(); buildMulticlasse();
           loadDOM(); updateAll();
+          shrinkSavedPhoto();
           // feedback visual
           const lbl = e.target.closest('label');
           if (lbl) {
@@ -4415,7 +4440,7 @@
         `<div class="sep"></div><div style="font-family:'Orbitron',monospace;font-size:16px;color:var(--gold);letter-spacing:2px;margin-bottom:8px">ULTIMATE — ${data.ultimate.limit || ''}</div>` +
         renderSkillCard(data.ultimate, false, 'ultimate', cls + ':' + data.ultimate.name);
       S.classeGeralSel = cls;
-      localStorage.setItem('arc_v1', JSON.stringify(S));
+      persist();
     }
 
     function renderClasseEsp() {
@@ -4427,7 +4452,7 @@
         `<div class="sep"></div><div style="font-family:'Orbitron',monospace;font-size:16px;color:var(--gold);letter-spacing:2px;margin-bottom:8px">ULTIMATE — ${data.ultimate.limit || ''}</div>` +
         renderSkillCard(data.ultimate, false, 'ultimate', cls + ':' + data.ultimate.name);
       S.classeEspSel = cls;
-      localStorage.setItem('arc_v1', JSON.stringify(S));
+      persist();
     }
 
     function renderSkillCard(sk, readonly = false, extraClass = '', clsKey = '') {
@@ -5212,7 +5237,7 @@
         addEventListener('keydown', onKey, true);
         ov.addEventListener('mousedown', e => { if (e.target === ov) close(null); });
         ov.querySelector('.arc-dlg-ok').onclick = submit;
-        const c = ov.querySelector('.arc-dlg-cancel'); if (c) c.onclick = () => close(null);
+        const c = ov.querySelector('.arc-dlg-cancel'); if (c) c.onclick = () => close(false); // Esc/clique fora = null
         if (inp) inp.addEventListener('input', () => { err.textContent = ''; });
         document.body.appendChild(ov);
         (inp || ov.querySelector('.arc-dlg-ok')).focus();
@@ -5377,13 +5402,35 @@
     function handlePhoto(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
-        S.photo = ev.target.result;
+      reader.onload = async ev => {
+        S.photo = await shrinkPhoto(ev.target.result);
         const img = document.getElementById('charPhoto');
         if (img) { img.src = S.photo; img.style.display = 'block'; document.getElementById('photoPlaceholder').style.display = 'none'; }
         autosave();
       };
       reader.readAsDataURL(file);
+    }
+
+    // Foto original de celular estoura o limite do localStorage (~5 MB) e trava todo salvamento.
+    function shrinkPhoto(src) {
+      if (!src || src.length < 400000) return Promise.resolve(src);
+      return new Promise(res => {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, 600 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const out = c.toDataURL('image/webp', .85);
+          res(out.length < src.length ? out : src);
+        };
+        img.onerror = () => res(src);
+        img.src = src;
+      });
+    }
+    async function shrinkSavedPhoto() {
+      const src = S.photo, out = await shrinkPhoto(src);
+      if (out !== src && S.photo === src) { S.photo = out; persist(); }
     }
 
     // ═══════════════════════════════════════════════════════════════
@@ -5447,9 +5494,190 @@
     window.addEventListener('load', init);
 
     // ═══════════════════════════════════════════════════════════════
+    // FICHA NA NUVEM (login Google) — arc_sheets/{uid} = { rev, json, at }
+    // A ficha vai como texto JSON: o Realtime Database descarta listas vazias e proíbe
+    // "." e "/" em chaves, o que corromperia o objeto S.
+    // ═══════════════════════════════════════════════════════════════
+    const CLOUD_META = 'arc_cloud_meta'; // { uid, rev, dirty }: de qual versão da nuvem saiu a ficha local
+    const CLOUD = { user: null, ref: null, meta: null, remote: null, known: false, pushing: false, asking: false, paused: false, online: true, timer: null };
+
+    // [cloudDecide:início] função pura, testada em tools/cloud/decide.test.js
+    function cloudDecide(uid, meta, hasLocal, remoteRev) {
+      const mine = !!meta && meta.uid === uid;
+      const foreign = !!meta && !!meta.uid && !mine; // a ficha local é de outra conta Google
+      if (!remoteRev) return !hasLocal ? 'none' : foreign ? 'askNew' : 'push';
+      if (!hasLocal) return 'load';
+      if (mine && meta.rev === remoteRev) return meta.dirty ? 'push' : 'none';
+      if ((mine || foreign) && !meta.dirty) return 'load';
+      return 'ask';
+    }
+    // [cloudDecide:fim]
+
+    function cloudStatus(state, msg) {
+      document.getElementById('cloudDot').className = 'sync-dot ' + state;
+      document.getElementById('cloudLbl').textContent = msg;
+      const btn = document.getElementById('cloudBtn');
+      btn.textContent = CLOUD.paused ? '[ ESCOLHER VERSÃO ]' : CLOUD.user ? '[ SAIR ]' : '[ ENTRAR COM GOOGLE ]';
+      btn.title = CLOUD.user ? 'Conectado como ' + (CLOUD.user.email || '') : 'Salvar a ficha na nuvem';
+    }
+
+    function cloudSetMeta(meta) {
+      CLOUD.meta = meta;
+      // Navegador cheio: arc_v1 ficou velha, então a próxima abertura deve buscar a da nuvem.
+      const stored = CLOUD.localFull ? { uid: meta.uid, rev: 0, dirty: false } : meta;
+      try { localStorage.setItem(CLOUD_META, JSON.stringify(stored)); } catch (e) { }
+    }
+
+    async function cloudInit() {
+      try { CLOUD.meta = JSON.parse(localStorage.getItem(CLOUD_META) || 'null'); } catch (e) { }
+      if (!location.protocol.startsWith('http')) return; // o login do Google não funciona em arquivo local
+      const btn = document.getElementById('cloudBtn');
+      try {
+        await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js');
+        await Promise.all(['auth', 'database'].map(m => loadScript(`https://www.gstatic.com/firebasejs/9.23.0/firebase-${m}-compat.js`)));
+        if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
+        firebase.auth().onAuthStateChanged(cloudOnUser);
+        firebase.database().ref('.info/connected').on('value', s => { CLOUD.online = !!s.val(); cloudIdleStatus(); });
+        btn.style.display = '';
+      } catch (e) {
+        console.error('Nuvem:', e);
+        cloudStatus('err', 'SEM INTERNET — SALVO SÓ NESTE APARELHO');
+        addEventListener('online', cloudInit, { once: true });
+      }
+    }
+
+    function cloudBtnClick() {
+      if (CLOUD.paused) { CLOUD.paused = false; cloudReconcile(); return; }
+      if (CLOUD.user) { firebase.auth().signOut(); return; }
+      firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => {
+        if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') return;
+        console.error('Login:', e);
+        cloudStatus('err', e.code === 'auth/popup-blocked' ? 'O NAVEGADOR BLOQUEOU A JANELA DE LOGIN' : 'FALHA NO LOGIN: ' + e.code);
+      });
+    }
+
+    function cloudOnUser(user) {
+      if (CLOUD.ref) CLOUD.ref.off();
+      clearTimeout(CLOUD.timer);
+      Object.assign(CLOUD, { user, ref: null, remote: null, known: false, paused: false });
+      if (!user) { cloudStatus('off', 'SÓ NESTE APARELHO'); return; }
+      cloudStatus('connecting', 'ABRINDO FICHA DA NUVEM...');
+      CLOUD.ref = firebase.database().ref('arc_sheets/' + user.uid);
+      CLOUD.ref.on('value', snap => { CLOUD.remote = snap.val(); CLOUD.known = true; cloudReconcile(); }, cloudFail);
+    }
+
+    function cloudFail(e) {
+      console.error('Nuvem:', e);
+      cloudStatus('err', 'ERRO NA NUVEM — SALVO SÓ NESTE APARELHO');
+    }
+
+    // Chamado por persist() a cada mudança. localOk=false: o navegador recusou gravar.
+    function cloudChanged(localOk) {
+      CLOUD.localFull = !localOk;
+      const m = CLOUD.meta || { uid: CLOUD.user ? CLOUD.user.uid : null, rev: 0 };
+      cloudSetMeta({ ...m, dirty: true });
+      if (!localOk) cloudStatus('err', 'NAVEGADOR SEM ESPAÇO — USE [ EXPORTAR ]');
+      if (CLOUD.user) cloudSchedule(1500);
+    }
+
+    function cloudSchedule(ms) { clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(cloudReconcile, ms); }
+
+    function cloudIdleStatus() {
+      if (!CLOUD.user || !CLOUD.known || CLOUD.paused || CLOUD.asking) return;
+      const pending = CLOUD.pushing || (CLOUD.meta && CLOUD.meta.dirty);
+      if (!CLOUD.online) cloudStatus('err', 'SEM INTERNET — SALVO NESTE APARELHO');
+      else if (pending) cloudStatus('connecting', 'SALVANDO...');
+      else cloudStatus('on', 'SALVO NA NUVEM ✓');
+    }
+
+    async function cloudReconcile() {
+      if (!CLOUD.user || !CLOUD.known || CLOUD.pushing || CLOUD.asking || CLOUD.paused) return;
+      const uid = CLOUD.user.uid, remote = CLOUD.remote, rev = remote ? remote.rev : 0;
+      const hasLocal = localStorage.getItem('arc_v1') !== null || !!(CLOUD.meta && CLOUD.meta.dirty);
+      // Mesmo conteúdo (ex.: a aba fechou logo depois de enviar): só adota a versão.
+      if (remote && remote.json === lastJson) { cloudSetMeta({ uid, rev, dirty: false }); cloudIdleStatus(); return; }
+      const act = cloudDecide(uid, CLOUD.meta, hasLocal, rev);
+      if (act === 'push') return cloudPush(rev);
+      if (act === 'load') return cloudLoad(remote);
+      if (act === 'none') { cloudIdleStatus(); return; }
+
+      CLOUD.asking = true;
+      cloudStatus('err', 'ESCOLHA QUAL FICHA USAR');
+      const charOf = json => { try { const d = JSON.parse(json); return `${d.name || d.fullName || 'sem nome'}, nível ${d.nivel || 0}`; } catch (e) { return 'ilegível'; } };
+      const useOther = act === 'ask'
+        ? await arcDialog({
+          tag: '[ FICHA NA NUVEM ]', title: 'Existem duas versões da ficha',
+          sub: `Nuvem: ${charOf(remote.json)} (salva em ${new Date(remote.at).toLocaleString('pt-BR')})\nEste aparelho: ${charOf(lastJson)}\n\nA versão não escolhida será baixada como arquivo, para você não perder nada.`,
+          ok: 'USAR A DA NUVEM', cancel: 'USAR A DESTE APARELHO'
+        })
+        : await arcDialog({
+          tag: '[ FICHA NA NUVEM ]', title: 'A ficha deste aparelho é de outra conta',
+          sub: `Ficha aberta: ${charOf(lastJson)}\nEsta conta ainda não tem ficha na nuvem.\n\nSe começar em branco, a ficha aberta será baixada como arquivo.`,
+          ok: 'COMEÇAR EM BRANCO', cancel: 'USAR ESTA FICHA'
+        });
+      CLOUD.asking = false;
+      if (!CLOUD.user || CLOUD.user.uid !== uid) return;
+      if (useOther === null) { CLOUD.paused = true; cloudStatus('err', 'NUVEM PAUSADA — FALTA ESCOLHER A FICHA'); return; }
+      if ((CLOUD.remote ? CLOUD.remote.rev : 0) !== rev) return cloudReconcile(); // mudou enquanto a pergunta estava aberta
+      if (!useOther) {
+        if (remote) downloadChar(remote.json, 'nuvem');
+        return cloudPush(rev);
+      }
+      downloadChar(lastJson, 'aparelho');
+      if (remote) return cloudLoad(remote);
+      ready = false;
+      localStorage.removeItem('arc_v1'); localStorage.removeItem(CLOUD_META);
+      location.reload();
+    }
+
+    // Recarregar a página reaproveita init(), o único caminho que monta a ficha inteira.
+    function cloudLoad(remote) {
+      try {
+        JSON.parse(remote.json);
+        localStorage.setItem('arc_v1', remote.json);
+      } catch (e) { cloudFail(e); return; }
+      ready = false;
+      cloudSetMeta({ uid: CLOUD.user.uid, rev: remote.rev, dirty: false });
+      location.reload();
+    }
+
+    // Transação: só grava se a nuvem ainda estiver na versão `base`; senão outro aparelho salvou antes.
+    async function cloudPush(base) {
+      const uid = CLOUD.user.uid, ref = CLOUD.ref, json = lastJson;
+      CLOUD.pushing = true;
+      cloudSetMeta({ uid, rev: base, dirty: true });
+      cloudIdleStatus();
+      try {
+        const res = await ref.transaction(cur => cur && cur.rev !== base ? undefined
+          : { rev: base + 1, json, at: firebase.database.ServerValue.TIMESTAMP }, undefined, false);
+        CLOUD.pushing = false;
+        if (!CLOUD.user || CLOUD.user.uid !== uid) return;
+        const got = res.snapshot.val();
+        if (!CLOUD.remote || (got && got.rev > CLOUD.remote.rev)) CLOUD.remote = got;
+        if (res.committed) cloudSetMeta({ uid, rev: base + 1, dirty: lastJson !== json });
+        cloudReconcile();
+      } catch (e) {
+        CLOUD.pushing = false;
+        if (!CLOUD.user || CLOUD.user.uid !== uid) return;
+        cloudFail(e);
+        cloudSchedule(15000);
+      }
+    }
+
+    // Trocou de app/aba no celular: envia já, sem esperar a pausa de digitação.
+    document.addEventListener('visibilitychange', () => { if (document.hidden && CLOUD.meta && CLOUD.meta.dirty) cloudReconcile(); });
+
+    // ═══════════════════════════════════════════════════════════════
     // FIREBASE SYNC
     // ═══════════════════════════════════════════════════════════════
     const FB = { db: null, syncInterval: null, roomCode: null, playerId: null, connected: false };
+
+    const FB_CFG = {
+      apiKey: "AIzaSyBczjpKaMPwxwnEZ74SbU4VHMZcs65wA84",
+      authDomain: "intitulations.firebaseapp.com",
+      databaseURL: "https://intitulations-default-rtdb.firebaseio.com",
+      projectId: "intitulations"
+    };
 
     function fbLoadConfig() {
       const raw = localStorage.getItem('arc_fb_config');
@@ -5458,12 +5686,7 @@
     }
 
     function fbSaveConfig() {
-      const cfg = {
-        apiKey: "AIzaSyBczjpKaMPwxwnEZ74SbU4VHMZcs65wA84",
-        authDomain: "intitulations.firebaseapp.com",
-        databaseURL: "https://intitulations-default-rtdb.firebaseio.com",
-        projectId: "intitulations"
-      };
+      const cfg = FB_CFG;
       if (!cfg.apiKey || !cfg.databaseURL) { syncSetStatus('err', 'Preencha pelo menos API Key e Database URL.'); return; }
       localStorage.setItem('arc_fb_config', JSON.stringify(cfg));
       document.getElementById('fbSetupModal').style.display = 'none';
@@ -5487,10 +5710,11 @@
       }
     }
 
+    const _scripts = {}; // promessa por URL: a nuvem e a campanha pedem o mesmo SDK ao abrir
     function loadScript(src) {
-      return new Promise((res, rej) => {
-        if (document.querySelector(`script[src="${src}"]`)) { res(); return; }
-        const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej;
+      return _scripts[src] = _scripts[src] || new Promise((res, rej) => {
+        const s = document.createElement('script'); s.src = src; s.onload = res;
+        s.onerror = () => { delete _scripts[src]; rej(new Error('não foi possível baixar o Firebase')); };
         document.head.appendChild(s);
       });
     }

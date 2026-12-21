@@ -15,30 +15,23 @@ ler dessas regras (via Firebase), com fallback offline para os dados embutidos.
    *"O Google não verificou este app"* → **Avançado → Acessar (não seguro)**. É normal para
    um script pessoal seu.
 
-## 2. Regras do Firebase (uma vez) — OBRIGATÓRIO
+## 2. Chave de escrita e regras do Firebase (uma vez) — OBRIGATÓRIO
 
-> ⚠️ **Verificado em 2026-06-16:** hoje a leitura anônima do banco retorna **401 Permission
-> denied** (tanto em `arc_rules` quanto em `arc_campaigns`). Isso indica regras restritivas —
-> provavelmente as regras de "modo de teste" do Firebase, que **expiram após ~30 dias**. Se for
-> isso, a **sincronização de fichas (GM↔jogador) também já parou de funcionar**. Ajustar as
-> regras abaixo conserta os dois de uma vez. Sem este passo, o loader do ARC não consegue ler.
+As regras do banco ficam em [`database.rules.json`](../database.rules.json). Todos podem ler
+`arc_rules`, mas só a Ponte escreve, usando uma chave secreta. Faça nesta ordem:
 
-No [console do Firebase](https://console.firebase.google.com/) → projeto **intitulations** →
-**Realtime Database → Regras**, deixe assim (o ARC lê anônimo):
+1. No [console do Firebase](https://console.firebase.google.com/) → projeto **intitulations** →
+   **Configurações do projeto → Contas de serviço → Chaves secretas do banco de dados**, copie a chave.
+2. No Apps Script do Doc: **Configurações do projeto → Propriedades do script → Adicionar** a
+   propriedade `FB_SECRET` com essa chave. Nunca coloque a chave no código nem no GitHub.
+3. Cole o `Ponte.gs` atualizado no editor e salve.
+4. Publique as regras: `firebase deploy --only database`.
 
-```json
-{
-  "rules": {
-    "arc_rules": { ".read": true, ".write": true },
-    "arc_campaigns": { ".read": true, ".write": true }
-  }
-}
-```
+Se **Publicar no Firebase** der erro 401, a propriedade `FB_SECRET` está faltando ou errada.
 
-> **Risco aceito na V1:** `arc_rules` fica gravável por quem tiver a URL. Mitigação: o ARC
-> mantém cache + dados embutidos, então dá pra restaurar. Reforço futuro (fora do escopo):
-> `".write": false` em `arc_rules` + token de escrita no Apps Script via `?auth=` guardado em
-> `PropertiesService`. Não mexa em `arc_campaigns` (é a sincronização de fichas que já existe).
+> `arc_campaigns` (o resumo que o painel do mestre lê) não exige login: quem souber o código da
+> campanha lê e altera os resumos dela, mas não lista nem apaga campanhas. As
+> fichas completas ficam em `arc_sheets/{uid}`, que só o dono acessa.
 
 ## 3. Antes da 1ª publicação: padronizar algumas linhas
 

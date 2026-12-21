@@ -1,0 +1,16 @@
+{
+  "database": { "rules": "database.rules.json" },
+  "hosting": {
+    "public": "public",
+    "predeploy": ["node tools/cloud/build.js"],
+    "headers": [
+      { "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "database": { "port": 9000 },
+    "hosting": { "port": 5000 },
+    "ui": { "enabled": false }
+  }
+}
