@@ -1851,7 +1851,7 @@
     function importData(e) {
       const file = e.target.files[0]; if (!file) return;
       const r = new FileReader();
-      r.onload = ev => { try { S = { ...S, ...JSON.parse(ev.target.result) }; (S.players || []).forEach(cleanPlayer); localStorage.setItem('arc_gm_v2', JSON.stringify(S)); renderApp(); } catch (err) { console.error('Erro ao importar.', err); } e.target.value = ''; };
+      r.onload = ev => { try { S = { ...S, ...JSON.parse(ev.target.result) }; S.players = (S.players || []).filter(p => p && typeof p === 'object'); S.players.forEach(cleanPlayer); localStorage.setItem('arc_gm_v2', JSON.stringify(S)); renderApp(); } catch (err) { console.error('Erro ao importar.', err); } e.target.value = ''; };
       r.readAsText(file);
     }
     function collectState() {
@@ -1894,7 +1894,7 @@
     async function init() {
       await loadRules();
       const sv = localStorage.getItem('arc_gm_v2');
-      if (sv) { try { S = { ...S, ...JSON.parse(sv) }; (S.players || []).forEach(cleanPlayer) } catch (e) { } }
+      if (sv) { try { S = { ...S, ...JSON.parse(sv) }; S.players = (S.players || []).filter(p => p && typeof p === 'object'); S.players.forEach(cleanPlayer) } catch (e) { } }
       if (!S.armaLib) S.armaLib = { armas: [], implantes: [] };
       if (!S.armaLib.armas) S.armaLib.armas = [];
       if (!S.armaLib.implantes) S.armaLib.implantes = [];
@@ -2458,6 +2458,7 @@
     function pBar(id, f) {
       const p = findP(id); if (!p) return;
       const c = parseInt(document.getElementById(`pbc_${f}_${id}`)?.value) || 0;
+      if (f === 'san') { p.san = c; sw(`pbar_san_${id}`, pct(c, 100)); autosave(); return; }
       const m = parseInt(document.getElementById(`pbm_${f}_${id}`)?.value) || 1;
       p[f + 'Cur'] = c; p[f + 'Max'] = m; sw(`pbar_${f}_${id}`, pct(c, m)); autosave();
     }
@@ -2467,7 +2468,7 @@
     function pStatus(id, s) { const p = findP(id); if (!p) return; if (!p.statusNeg) p.statusNeg = {}; p.statusNeg[s] = !p.statusNeg[s]; const el = document.getElementById(`pchip_${id}_${s}`); if (el) el.classList.toggle('neg-on', !!p.statusNeg[s]); autosave() }
     function addPlayerToCombat(id) {
       const p = findP(id); if (!p) return;
-      S.combatants.push({ id: uid(), name: p.charName || p.name, init: Math.floor(Math.random() * 20) + 1, hpMax: p.hpMax || 10, hpCur: p.hpCur || p.hpMax || 10, ca: p.ca || 10, flags: ['PLAYER'] });
+      S.combatants.push({ id: uid(), name: p.charName || p.name, init: Math.floor(Math.random() * 20) + 1, hpMax: p.hpMax || 10, hpCur: p.hpCur ?? (p.hpMax || 10), ca: p.ca || 10, flags: ['PLAYER'] });
       setSection('npc'); autosave();
     }
     function lpJogadores() {
@@ -2562,8 +2563,8 @@
   </div>
   <div class="sb">STATUS VITAIS</div>
   <div class="g3 mb12" style="gap:10px">
-    <div class="bar-wrap"><div class="bar-hdr"><span class="bar-lbl">PONTOS DE VIDA</span><div class="bar-inps"><input class="bar-inp" type="number" id="pbc_hp_${p.id}" value="${p.hpCur || 10}" oninput="pBar(${p.id},'hp')"><span class="bar-sep">/</span><input class="bar-inp" type="number" id="pbm_hp_${p.id}" value="${p.hpMax || 10}" oninput="pBar(${p.id},'hp')"></div></div><div class="bar-track"><div class="bar-fill hp-f" id="pbar_hp_${p.id}" style="width:${pct(p.hpCur || 10, p.hpMax || 10)}%"></div></div></div>
-    <div class="bar-wrap"><div class="bar-hdr"><span class="bar-lbl">STAMINA</span><div class="bar-inps"><input class="bar-inp" type="number" id="pbc_sta_${p.id}" value="${p.staCur || 5}" oninput="pBar(${p.id},'sta')"><span class="bar-sep">/</span><input class="bar-inp" type="number" id="pbm_sta_${p.id}" value="${p.staMax || 5}" oninput="pBar(${p.id},'sta')"></div></div><div class="bar-track"><div class="bar-fill sta-f" id="pbar_sta_${p.id}" style="width:${pct(p.staCur || 5, p.staMax || 5)}%"></div></div></div>
+    <div class="bar-wrap"><div class="bar-hdr"><span class="bar-lbl">PONTOS DE VIDA</span><div class="bar-inps"><input class="bar-inp" type="number" id="pbc_hp_${p.id}" value="${p.hpCur ?? 10}" oninput="pBar(${p.id},'hp')"><span class="bar-sep">/</span><input class="bar-inp" type="number" id="pbm_hp_${p.id}" value="${p.hpMax || 10}" oninput="pBar(${p.id},'hp')"></div></div><div class="bar-track"><div class="bar-fill hp-f" id="pbar_hp_${p.id}" style="width:${pct(p.hpCur ?? 10, p.hpMax || 10)}%"></div></div></div>
+    <div class="bar-wrap"><div class="bar-hdr"><span class="bar-lbl">STAMINA</span><div class="bar-inps"><input class="bar-inp" type="number" id="pbc_sta_${p.id}" value="${p.staCur ?? 5}" oninput="pBar(${p.id},'sta')"><span class="bar-sep">/</span><input class="bar-inp" type="number" id="pbm_sta_${p.id}" value="${p.staMax || 5}" oninput="pBar(${p.id},'sta')"></div></div><div class="bar-track"><div class="bar-fill sta-f" id="pbar_sta_${p.id}" style="width:${pct(p.staCur ?? 5, p.staMax || 5)}%"></div></div></div>
     <div class="bar-wrap"><div class="bar-hdr"><span class="bar-lbl">SANIDADE</span><div class="bar-inps"><input class="bar-inp" type="number" id="pbc_san_${p.id}" value="${p.san ?? 100}" oninput="pBar(${p.id},'san')"><span class="bar-sep">/100</span></div></div><div class="bar-track"><div class="bar-fill san-f" id="pbar_san_${p.id}" style="width:${Math.min(100, p.san ?? 100)}%"></div></div></div>
   </div>
   ${rPlayerAttrs(p)}
@@ -2811,7 +2812,8 @@
     // arc_campaigns aceita escrita sem login: número tem que ser número antes de ir para o innerHTML.
     // Vale também para o que já estava salvo no navegador ou num backup importado.
     function cleanPlayer(p) {
-      const num = v => Number(v) || 0;
+      const num = v => typeof v === 'object' ? 0 : Number(v) || 0; // Number({ toString: 1 }) lança erro
+      ['name', 'charName', 'natureza', 'titles', 'notes'].forEach(k => { if (typeof p[k] !== 'string') p[k] = ''; });
       ['id', 'nivel', 'hpCur', 'hpMax', 'staCur', 'staMax', 'san', 'pi', 'exposure', 'crimes'].forEach(k => { if (p[k] !== undefined) p[k] = num(p[k]); });
       ['grace', 'sin'].forEach(k => { p[k] = Object.fromEntries(Object.entries(p[k] || {}).map(([n, v]) => [n, num(v)])); });
       if (!['C', 'B', 'A', 'S', 'Z'].includes(p.rank)) p.rank = 'C';
@@ -2830,8 +2832,8 @@
         // Merge fields
         const merge = ['charName', 'nivel', 'rank', 'natureza', 'hpCur', 'hpMax', 'staCur', 'staMax', 'san', 'pi', 'statusNeg', 'statusPos', 'grace', 'sin', 'titles', 'attrs'];
         merge.forEach(k => { if (pd[k] !== undefined) p[k] = pd[k]; });
-        cleanPlayer(p);
         p.name = pd._playerName || pd.name || p.name;
+        cleanPlayer(p);
         p._lastSync = pd._lastSync;
         p._syncAge = Date.now() - pd._lastSync;
       });
