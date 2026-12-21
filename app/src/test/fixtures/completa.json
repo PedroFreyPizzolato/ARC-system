@@ -1,0 +1,405 @@
+{
+  "name": "Heroína Completa",
+  "nivel": 12,
+  "natureza": "Guerreiro",
+  "classe": "Combatente",
+  "classeEsp": "Gladiador",
+  "rank": "A",
+  "hpCur": 40,
+  "hpMax": 80,
+  "hpTemp": 5,
+  "staCur": 22,
+  "staMax": 30,
+  "staTemp": 2,
+  "sanCur": 85,
+  "sanMax": 100,
+  "movimento": 9,
+  "stamRed": 1,
+  "pi": 2,
+  "comboSolo": 2,
+  "comboEquipe": 3,
+  "cobertura": 1,
+  "caArmadura": 2,
+  "caImplantes": 1,
+  "caOutros": 1,
+  "critMult": "3×",
+  "critMargin": 19,
+  "danoFisico": "1d8+Corpo",
+  "reducao": 2,
+  "actPadrao": 2,
+  "actBonus": 1,
+  "actMov": 2,
+  "actReacao": 1,
+  "falaMax": 2,
+  "falaCur": 1,
+  "coringaMax": 1,
+  "coringaCur": 1,
+  "deathSuc": 1,
+  "deathMort": 2,
+  "degradacao": [
+    true,
+    true,
+    false,
+    false
+  ],
+  "corpo": 8,
+  "mente": 7,
+  "alma": 7,
+  "corpoPicks": [
+    "forca",
+    "vigor",
+    "agilidade",
+    "forca",
+    "vigor",
+    "agilidade",
+    "forca",
+    "vigor"
+  ],
+  "mentePicks": [
+    "habilidade",
+    "sincronia",
+    "intelecto",
+    "habilidade",
+    "sincronia",
+    "intelecto",
+    "habilidade"
+  ],
+  "almaPicks": [
+    "conexao",
+    "entendimento",
+    "conexao",
+    "entendimento",
+    "conexao",
+    "entendimento",
+    "conexao"
+  ],
+  "periciaTrained": {
+    "Atletismo": true,
+    "Luta": false,
+    "Agarrar": true,
+    "Intimidação": false,
+    "Resistência": true,
+    "Tolerância": false,
+    "Fôlego": true,
+    "Postura": false,
+    "Acrobacia": true,
+    "Furtividade": false,
+    "Reflexo": true,
+    "Desarme": false,
+    "Pontaria": true,
+    "Pilotagem": false,
+    "Artesanato": true,
+    "Operação": false,
+    "Conhecimento": true,
+    "Investigação": false,
+    "Decifração": true,
+    "Tática": false,
+    "Alinhamento": true,
+    "Manipulação": false,
+    "Presença": true,
+    "Canalização": false
+  },
+  "periciaExtra": {
+    "Atletismo": 0,
+    "Luta": 1,
+    "Agarrar": 2,
+    "Intimidação": 3,
+    "Resistência": 4,
+    "Tolerância": 0,
+    "Fôlego": 1,
+    "Postura": 2,
+    "Acrobacia": 3,
+    "Furtividade": 4,
+    "Reflexo": 0,
+    "Desarme": 1,
+    "Pontaria": 2,
+    "Pilotagem": 3,
+    "Artesanato": 4,
+    "Operação": 0,
+    "Conhecimento": 1,
+    "Investigação": 2,
+    "Decifração": 3,
+    "Tática": 4,
+    "Alinhamento": 0,
+    "Manipulação": 1,
+    "Presença": 2,
+    "Canalização": 3
+  },
+  "weapons": [
+    {
+      "name": "Katana",
+      "dmg": "1d8",
+      "crit": "19",
+      "kind": "Corpo a corpo",
+      "arquetipo": "",
+      "identidade": "",
+      "perfil": "",
+      "category": "Verdadeiro",
+      "type": "Físico",
+      "durCur": "5",
+      "durMax": "8"
+    },
+    {
+      "name": "Pistola",
+      "dmg": "1d6",
+      "crit": "20",
+      "kind": "À distância",
+      "arquetipo": "",
+      "identidade": "",
+      "perfil": "",
+      "category": "Normal",
+      "type": "Balístico",
+      "durCur": "2",
+      "durMax": "2"
+    }
+  ],
+  "implBli": [
+    {
+      "name": "Placa dorsal",
+      "qual": "Ótimo",
+      "membro": "",
+      "eff": "Efeito do Placa dorsal",
+      "durCur": "4",
+      "durMax": "6"
+    }
+  ],
+  "implSup": [
+    {
+      "name": "Braço reforçado",
+      "qual": "Perfeito",
+      "membro": "Braços",
+      "eff": "Efeito do Braço reforçado",
+      "durCur": "4",
+      "durMax": "6"
+    },
+    {
+      "name": "Visor",
+      "qual": "Mediano",
+      "membro": "Cabeça",
+      "eff": "Efeito do Visor",
+      "durCur": "4",
+      "durMax": "6"
+    }
+  ],
+  "implInf": [
+    {
+      "name": "Pernas de mola",
+      "qual": "Ruim",
+      "membro": "Pernas",
+      "eff": "Efeito do Pernas de mola",
+      "durCur": "4",
+      "durMax": "6"
+    }
+  ],
+  "implInt": [
+    {
+      "name": "Coração auxiliar",
+      "qual": "Horrível",
+      "membro": "Órgãos",
+      "eff": "Efeito do Coração auxiliar",
+      "durCur": "4",
+      "durMax": "6"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "Anel antigo",
+      "cat": "Ancião",
+      "decifrado": true,
+      "desc": "Brilha à noite"
+    },
+    {
+      "name": "Orbe",
+      "cat": "Lendário",
+      "decifrado": false,
+      "desc": "Ainda selado"
+    }
+  ],
+  "dotSang": {
+    "on": true,
+    "stacks": 2,
+    "dmg": "1d6",
+    "dur": "3 rodadas"
+  },
+  "dotQueim": {
+    "on": true,
+    "stacks": 1,
+    "dmg": "1d4",
+    "dur": "2 rodadas"
+  },
+  "dotEnv": {
+    "on": true,
+    "dmg": "1d4",
+    "efeito": "fraqueza"
+  },
+  "dotExtras": [
+    {
+      "effect": "Atordoado",
+      "type": "neg",
+      "dur": "1 turno",
+      "on": false
+    },
+    {
+      "effect": "Focado",
+      "type": "pos",
+      "dur": "2 turnos",
+      "on": false
+    }
+  ],
+  "statusNeg": {
+    "Atordoado": true
+  },
+  "statusPos": {
+    "Focado": true
+  },
+  "titles": [
+    {
+      "name": "Título Um",
+      "rank": "A",
+      "skills": [
+        {
+          "name": "Skill 1",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        },
+        {
+          "name": "Skill 2",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        },
+        {
+          "name": "Skill 3",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        }
+      ],
+      "quests": [
+        {
+          "desc": "Vencer o chefe",
+          "total": 3,
+          "cur": 1
+        },
+        {
+          "desc": "Explorar",
+          "total": 5,
+          "cur": 5
+        }
+      ]
+    },
+    {
+      "name": "Título Dois",
+      "rank": "B",
+      "skills": [
+        {
+          "name": "Skill 1",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        },
+        {
+          "name": "Skill 2",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        }
+      ],
+      "quests": [
+        {
+          "desc": "",
+          "total": 0,
+          "cur": 0
+        }
+      ]
+    }
+  ],
+  "artifactTitles": [
+    {
+      "name": "Título do Orbe",
+      "skills": [
+        {
+          "name": "Skill 1",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        }
+      ]
+    }
+  ],
+  "fullName": "Heroína da Silva",
+  "age": "30",
+  "gender": "F",
+  "height": "170",
+  "weight": "65",
+  "hair": "preto",
+  "eyes": "verdes",
+  "skin": "clara",
+  "marks": "cicatriz no braço",
+  "photo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+  "personality": "Calma e direta",
+  "dream": "Proteger a cidade",
+  "bonds": "Ana e Caio",
+  "qualities": "Leal",
+  "flaws": "Teimosa",
+  "classeGeralSel": "Combatente",
+  "classeEspSel": "Gladiador",
+  "multiclass": [
+    {
+      "cls": "Explorador",
+      "sk": 1
+    },
+    {
+      "cls": "Tático",
+      "sk": 0
+    }
+  ],
+  "classSkillAcquired": {
+    "Combatente:Combatente": true
+  },
+  "inventory": [
+    {
+      "name": "Kit médico",
+      "type": "Utilizável",
+      "dmg": "",
+      "action": "Bônus",
+      "qty": "3",
+      "desc": "Cura 1d6"
+    },
+    {
+      "name": "Faca",
+      "type": "Arma",
+      "dmg": "1d4",
+      "action": "Padrão",
+      "qty": "1",
+      "desc": "Lâmina curta"
+    },
+    {
+      "name": "Colete",
+      "type": "Armadura",
+      "dmg": "",
+      "action": "Passiva",
+      "qty": "1",
+      "desc": "Leve"
+    }
+  ],
+  "relations": [
+    {
+      "name": "Ana",
+      "rel": "Aliado",
+      "desc": "Amiga de infância"
+    },
+    {
+      "name": "Beto",
+      "rel": "Rival",
+      "desc": "Disputa o posto"
+    },
+    {
+      "name": "Caio",
+      "rel": "Mentor",
+      "desc": "Ensinou o básico"
+    }
+  ],
+  "notes": "Linha 1\nLinha 2\n\nLinha 4"
+}

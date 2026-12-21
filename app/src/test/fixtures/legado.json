@@ -1,0 +1,290 @@
+{
+  "name": "Legado Teste",
+  "nivel": 20,
+  "natureza": "Brutamontes",
+  "classe": "Sobrevivente",
+  "classeEsp": "Titã",
+  "rank": "S",
+  "hpCur": 0,
+  "hpMax": 101,
+  "hpTemp": 12,
+  "staCur": 50,
+  "staMax": 50,
+  "staTemp": 0,
+  "sanCur": 44,
+  "sanMax": 100,
+  "movimento": 8,
+  "stamRed": 0,
+  "pi": 0,
+  "comboSolo": 0,
+  "comboEquipe": 0,
+  "cobertura": 0,
+  "caArmadura": 0,
+  "caImplantes": 0,
+  "caOutros": 0,
+  "critMult": "2×",
+  "critMargin": 20,
+  "danoFisico": "1d6+Corpo",
+  "reducao": 0,
+  "actPadrao": 1,
+  "actBonus": 1,
+  "actMov": 1,
+  "actReacao": 1,
+  "falaMax": 1,
+  "falaCur": 1,
+  "coringaMax": 0,
+  "coringaCur": 0,
+  "deathSuc": 0,
+  "deathMort": 0,
+  "degradacao": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "corpo": 7,
+  "mente": 7,
+  "alma": 7,
+  "corpoPicks": [
+    "vigor",
+    "vigor",
+    "agilidade",
+    "forca",
+    "vigor",
+    "vigor",
+    "agilidade"
+  ],
+  "mentePicks": [
+    "habilidade",
+    "habilidade",
+    "sincronia",
+    "sincronia",
+    "intelecto",
+    null,
+    "habilidade"
+  ],
+  "almaPicks": [
+    "entendimento",
+    "conexao",
+    "conexao",
+    "conexao",
+    "entendimento",
+    "entendimento",
+    "conexao"
+  ],
+  "periciaTrained": {
+    "Atletismo": false,
+    "Luta": false,
+    "Agarrar": false,
+    "Intimidação": false,
+    "Resistência": false,
+    "Tolerância": false,
+    "Fôlego": false,
+    "Postura": false,
+    "Acrobacia": false,
+    "Furtividade": false,
+    "Reflexo": false,
+    "Desarme": false,
+    "Pontaria": false,
+    "Pilotagem": false,
+    "Artesanato": false,
+    "Operação": false,
+    "Conhecimento": false,
+    "Investigação": false,
+    "Decifração": false,
+    "Tática": false,
+    "Alinhamento": false,
+    "Manipulação": false,
+    "Presença": false,
+    "Canalização": false
+  },
+  "periciaExtra": {
+    "Atletismo": 0,
+    "Luta": 0,
+    "Agarrar": 0,
+    "Intimidação": 0,
+    "Resistência": 0,
+    "Tolerância": 0,
+    "Fôlego": 0,
+    "Postura": 0,
+    "Acrobacia": 0,
+    "Furtividade": 0,
+    "Reflexo": 0,
+    "Desarme": 0,
+    "Pontaria": 0,
+    "Pilotagem": 0,
+    "Artesanato": 0,
+    "Operação": 0,
+    "Conhecimento": 0,
+    "Investigação": 0,
+    "Decifração": 0,
+    "Tática": 0,
+    "Alinhamento": 0,
+    "Manipulação": 0,
+    "Presença": 0,
+    "Canalização": 0
+  },
+  "weapons": [
+    {
+      "name": "",
+      "dmg": "1d6",
+      "crit": "20",
+      "kind": "À distância",
+      "arquetipo": "",
+      "identidade": "",
+      "perfil": "",
+      "category": "Normal",
+      "type": "Balístico",
+      "durCur": "2",
+      "durMax": "2"
+    }
+  ],
+  "implBli": [],
+  "implSup": [
+    {
+      "name": "",
+      "qual": "",
+      "membro": "",
+      "eff": "",
+      "durCur": "",
+      "durMax": ""
+    }
+  ],
+  "implInf": [],
+  "implInt": [],
+  "artifacts": [],
+  "dotSang": {
+    "on": false,
+    "stacks": 0,
+    "dmg": "",
+    "dur": ""
+  },
+  "dotQueim": {
+    "on": false,
+    "stacks": 0,
+    "dmg": "",
+    "dur": ""
+  },
+  "dotEnv": {
+    "on": false,
+    "dmg": "",
+    "efeito": ""
+  },
+  "dotExtras": [],
+  "statusNeg": {},
+  "statusPos": {},
+  "titles": [
+    {
+      "name": "Título Gama",
+      "rank": "S",
+      "skills": [
+        {
+          "name": "Skill 1",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        },
+        {
+          "name": "Skill 2",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        },
+        {
+          "name": "Skill 3",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        },
+        {
+          "name": "Skill 4",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        },
+        {
+          "name": "Skill 5",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        }
+      ],
+      "quests": [
+        {
+          "desc": "",
+          "total": 0,
+          "cur": 0
+        }
+      ],
+      "evo": 0,
+      "evoNames": {
+        "0": "Título Gama",
+        "1": "Título Delta"
+      }
+    }
+  ],
+  "artifactTitles": [],
+  "fullName": "Fulano de Tal",
+  "age": "22",
+  "gender": "neutro",
+  "height": "123",
+  "weight": "90",
+  "hair": "curto",
+  "eyes": "dois",
+  "skin": "morena",
+  "marks": "sem marcas",
+  "photo": "",
+  "personality": "texto neutro",
+  "dream": "texto neutro",
+  "bonds": "texto neutro",
+  "qualities": "texto neutro",
+  "flaws": "nenhum",
+  "classeGeralSel": "Sobrevivente",
+  "classeEspSel": "Titã",
+  "multiclass": [
+    {
+      "cls": "Predador",
+      "sk": 1
+    },
+    {
+      "cls": "Batedor Cinético",
+      "sk": 2
+    },
+    {
+      "cls": "Explorador",
+      "sk": 3
+    },
+    {
+      "cls": "Combatente",
+      "sk": 4
+    }
+  ],
+  "classSkillAcquired": {
+    "Sobrevivente:Instinto de Preservação": false,
+    "Sobrevivente:Improvisador Nato": false,
+    "Batedor Cinético:Ritmo Quebrado": false,
+    "Titã:Pele de aço": false
+  },
+  "inventory": [
+    {
+      "name": "Item de teste",
+      "type": "Utilizável",
+      "dmg": "x",
+      "action": "Completa",
+      "qty": "1",
+      "desc": "texto neutro"
+    }
+  ],
+  "relations": [
+    {
+      "name": "Pessoa de teste",
+      "rel": "Aliado",
+      "desc": "texto neutro"
+    }
+  ],
+  "notes": "texto neutro",
+  "armors": [],
+  "implSUP": [],
+  "implINF": [],
+  "implINT": []
+}
