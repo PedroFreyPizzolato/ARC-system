@@ -3,6 +3,7 @@
 !/docs/superpowers/
 .remember/
 node_modules/
+/app/node_modules/
 *.log
 .playwright-mcp/
 /public/
