@@ -3847,7 +3847,7 @@
       S.classe = gv('charClasse'); S.classeEsp = gv('charClasseEsp') || S.classeEsp; S.rank = gv('charRank');
       S.hpCur = +gv('hpCur') || 0; S.hpMax = +gv('hpMax') || 10; S.hpTemp = +gv('hpTemp') || 0;
       S.staCur = +gv('staCur') || 0; S.staMax = +gv('staMax') || 5; S.staTemp = +gv('staTemp') || 0;
-      S.sanCur = +gv('sanCur') || 100; S.sanMax = +gv('sanMax') || 100;
+      S.sanCur = gv('sanCur') === '' ? 100 : +gv('sanCur'); S.sanMax = +gv('sanMax') || 100;
       S.movimento = +gv('movimento') || 8; S.stamRed = +gv('stamRed') || 0;
       S.caArmadura = +gv('caArmadura') || 0; S.caImplantes = +gv('caImplantes') || 0; S.caOutros = +gv('caOutros') || 0;
       S.critMult = gv('critMult'); S.critMargin = +gv('critMargin') || 20; S.danoFisico = gv('danoFisico'); S.reducao = +gv('reducao') || 0;
@@ -5805,7 +5805,7 @@
         hpMax: S.hpMax || 10,
         staCur: S.staCur || 0,
         staMax: S.staMax || 5,
-        san: S.sanCur || 100,
+        san: S.sanCur ?? 100,
         pi: S.pi || 0,
         ca: parseFloat(document.getElementById('caTotal')?.textContent) || 10,
         statusNeg: S.statusNeg || {},
