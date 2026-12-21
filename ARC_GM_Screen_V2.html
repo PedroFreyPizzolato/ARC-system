@@ -1967,7 +1967,7 @@
       w.innerHTML = f.map(n => `<div class="lp-item ${n.id === UI.npcId ? 'on' : ''}" onclick="selNPC(${n.id})"><div class="lp-item-name">${esc(n.name) || 'Sem Nome'}</div><div class="lp-item-sub"><span class="bdg bdg-blue" style="font-size:8px">NPC</span><span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--red)">♥ ${n.hpCur || n.hpMax || 20}/${n.hpMax || 20}</span></div></div>`).join('') || '<div class="empty-l">Nenhum resultado.</div>';
     }
     function lpConceito() {
-      const items = S.conceitos.map(c => `<div class="lp-item ${c.id === UI.cId ? 'on' : ''}" onclick="selC(${c.id})"><div class="lp-item-name">${esc(c.name) || 'Sem Nome'}</div><div class="lp-item-sub"><span class="bdg bdg-purple" style="font-size:8px">${c.tipo || '?'}</span><span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--gold)">${c.coeCur || 100}/${c.coeMax || 100}</span></div></div>`).join('') || '<div class="empty-l">Nenhum conceito.</div>';
+      const items = S.conceitos.map(c => `<div class="lp-item ${c.id === UI.cId ? 'on' : ''}" onclick="selC(${c.id})"><div class="lp-item-name">${esc(c.name) || 'Sem Nome'}</div><div class="lp-item-sub"><span class="bdg bdg-purple" style="font-size:8px">${c.tipo || '?'}</span><span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--gold)">${c.coeCur ?? 100}/${c.coeMax || 100}</span></div></div>`).join('') || '<div class="empty-l">Nenhum conceito.</div>';
       return `<div class="lp-hdr"><span class="lp-title">CONCEITOS</span><span class="lp-count">${S.conceitos.length}</span></div><button class="lp-add" onclick="addConceito()">+ NOVO CONCEITO</button><div class="lp-items" style="flex:1">${items}</div>`;
     }
     function lpArtefato() {
@@ -2344,7 +2344,7 @@
     function cAF(id, i, f, v) { const c = findC(id); if (!c || !c.abilities[i]) return; c.abilities[i][f] = v; autosave() }
     function addCToCombat(id) {
       const c = findC(id); if (!c) return;
-      S.combatants.push({ id: uid(), name: `[C] ${c.name}`, init: Math.floor(Math.random() * 20) + 10, hpMax: c.coeMax || 100, hpCur: c.coeCur || 100, ca: 15, flags: ['CONCEITO'] });
+      S.combatants.push({ id: uid(), name: `[C] ${c.name}`, init: Math.floor(Math.random() * 20) + 10, hpMax: c.coeMax || 100, hpCur: c.coeCur ?? 100, ca: 15, flags: ['CONCEITO'] });
       setSection('npc'); autosave();
     }
     function rConceito(c) {
@@ -2368,7 +2368,7 @@
   </div>
   <div class="sb gold">COESÃO</div>
   <div style="background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.18);padding:12px;margin-bottom:12px">
-    <div class="bar-wrap"><div class="bar-hdr"><span class="bar-lbl" style="color:var(--gold)">COESÃO ATUAL</span><div class="bar-inps"><input class="bar-inp" type="number" id="cbc_${c.id}" value="${c.coeCur || 100}" oninput="cBar(${c.id})" style="color:var(--gold)"><span class="bar-sep">/</span><input class="bar-inp" type="number" id="cbm_${c.id}" value="${c.coeMax || 100}" oninput="cBar(${c.id})"></div></div><div class="bar-track" style="height:7px"><div class="bar-fill coe-f" id="cbar_${c.id}" style="width:${pct(c.coeCur || 100, c.coeMax || 100)}%"></div></div></div>
+    <div class="bar-wrap"><div class="bar-hdr"><span class="bar-lbl" style="color:var(--gold)">COESÃO ATUAL</span><div class="bar-inps"><input class="bar-inp" type="number" id="cbc_${c.id}" value="${c.coeCur ?? 100}" oninput="cBar(${c.id})" style="color:var(--gold)"><span class="bar-sep">/</span><input class="bar-inp" type="number" id="cbm_${c.id}" value="${c.coeMax || 100}" oninput="cBar(${c.id})"></div></div><div class="bar-track" style="height:7px"><div class="bar-fill coe-f" id="cbar_${c.id}" style="width:${pct(c.coeCur ?? 100, c.coeMax || 100)}%"></div></div></div>
   </div>
   <div class="sb purple">FASE ATIVA</div>
   <div style="display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap">
