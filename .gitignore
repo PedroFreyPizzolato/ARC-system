@@ -8,3 +8,4 @@ node_modules/
 /public/
 .firebase/
 *-debug.log
+/fixtures-local/
