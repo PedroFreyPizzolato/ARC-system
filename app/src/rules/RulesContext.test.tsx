@@ -87,6 +87,20 @@ describe('RulesProvider', () => {
     expect(await screen.findByText(`classes: ${Object.keys(E.CLASS_DATA).length}`)).toBeTruthy()
   })
 
+  it('payload que faz mergeRules lançar: monta os filhos com as regras embutidas e registra o erro', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(okJson({ systems: { efeitosNegativos: { items: [null] } } })))
+    const erro = vi.spyOn(console, 'error').mockImplementation(() => {})
+    await expect(loadRules()).rejects.toThrow()
+    render(
+      <RulesProvider>
+        <Probe />
+      </RulesProvider>,
+    )
+    expect(await screen.findByText(`classes: ${Object.keys(E.CLASS_DATA).length}`)).toBeTruthy()
+    expect(erro).toHaveBeenCalled()
+    erro.mockRestore()
+  })
+
   it('chama o carregador uma vez só', async () => {
     const load = vi.fn().mockResolvedValue(E)
     const { rerender } = render(<RulesProvider load={load}><Probe /></RulesProvider>)

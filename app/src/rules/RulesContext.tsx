@@ -41,9 +41,15 @@ export function RulesProvider({ load = loadRules, children }: { load?: () => Pro
   const [rules, setRules] = useState<Rules | null>(null)
   useEffect(() => {
     let cancelled = false
-    void load().then((r) => {
-      if (!cancelled) setRules(r)
-    })
+    // payload malformado do Firebase pode fazer mergeRules lançar: segue com as regras embutidas (a V3 ficaria em branco)
+    load()
+      .catch((e: unknown) => {
+        console.error('Falha ao carregar as regras; usando as embutidas', e)
+        return EMBEDDED_RULES
+      })
+      .then((r) => {
+        if (!cancelled) setRules(r)
+      })
     return () => {
       cancelled = true
     }
