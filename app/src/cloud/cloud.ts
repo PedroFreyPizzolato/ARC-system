@@ -260,14 +260,21 @@ async function push(base: number): Promise<void> {
       { applyLocally: false },
     )
     C.pushing = false
-    if (!C.user || C.user.uid !== uid) return
+    if (!C.user || C.user.uid !== uid) {
+      // trocou de conta durante o envio: o reconcile da nova conta foi ignorado por `pushing`, então roda de novo
+      if (C.user) void reconcile()
+      return
+    }
     const got = res.snapshot.val() as Remote | null
     if (!C.remote || (got && got.rev > C.remote.rev)) C.remote = got
     if (res.committed) setMeta({ uid, rev: base + 1, dirty: C.lastJson !== json })
     void reconcile()
   } catch (e) {
     C.pushing = false
-    if (!C.user || C.user.uid !== uid) return
+    if (!C.user || C.user.uid !== uid) {
+      if (C.user) void reconcile()
+      return
+    }
     fail(e)
     schedule(15000)
   }
