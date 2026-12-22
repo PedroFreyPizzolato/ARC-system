@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
-import { SheetProvider } from './sheet/store'
+import { Providers } from './test/providers'
 import { DEFAULT_SHEET, loadSheet } from './sheet/defaults'
 import * as download from './logic/download'
 import legadoText from './test/fixtures/legado.json?raw'
@@ -10,9 +10,9 @@ const LABELS = ['FICHA', 'PERSONAGEM', 'TÍTULOS', 'CLASSES', 'ARSENAL', 'REGRAS
 
 const renderApp = () =>
   render(
-    <SheetProvider>
+    <Providers>
       <App />
-    </SheetProvider>,
+    </Providers>,
   )
 
 const jsonFile = (text: string, name = 'ficha.json') => new File([text], name, { type: 'application/json' })

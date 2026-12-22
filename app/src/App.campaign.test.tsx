@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { FB_CFG } from './cloud/firebase'
-import { SheetProvider } from './sheet/store'
+import { Providers } from './test/providers'
 
 const { setMock } = vi.hoisted(() => ({ setMock: vi.fn((_ref: unknown, _v: unknown) => Promise.resolve()) }))
 vi.mock('firebase/database', async (orig) => ({
@@ -27,9 +27,9 @@ describe('SALVAR com a campanha', () => {
     localStorage.setItem('arc_sync_room', 'MESA')
     localStorage.setItem('arc_sync_name', 'Ana')
     render(
-      <SheetProvider>
+      <Providers>
         <App />
-      </SheetProvider>,
+      </Providers>,
     )
     expect(setMock).toHaveBeenCalledTimes(1) // envio imediato da reconexão
     await userEvent.click(screen.getByRole('button', { name: /^\[ SALVAR \]$/ }))
@@ -40,9 +40,9 @@ describe('SALVAR com a campanha', () => {
 
   it('desconectado, SALVAR não envia', async () => {
     render(
-      <SheetProvider>
+      <Providers>
         <App />
-      </SheetProvider>,
+      </Providers>,
     )
     await userEvent.click(screen.getByRole('button', { name: /^\[ SALVAR \]$/ }))
     expect(setMock).not.toHaveBeenCalled()

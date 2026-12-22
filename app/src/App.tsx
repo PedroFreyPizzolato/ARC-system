@@ -9,6 +9,7 @@ import { persist } from './sheet/persist'
 import { useSheet } from './sheet/store'
 import CampaignBar from './ui/CampaignBar'
 import { arcDialog } from './ui/Dialog'
+import Ficha from './ui/tabs/Ficha'
 
 const TABS = [
   { id: 'ficha', label: 'FICHA' },
@@ -65,6 +66,7 @@ export default function App() {
   }
 
   return (
+    <>
     <div className="wrap">
       {EMULATORS && <EmulatorHook />}
       <header>
@@ -134,10 +136,14 @@ export default function App() {
           key={t.id}
           id={`tab-${t.id}`}
           className={t.id === tab ? 'tab-content active' : 'tab-content'}
-        />
+        >
+          {t.id === 'ficha' && <Ficha />}
+        </div>
       ))}
-
-      <CampaignBar campaign={campaign} />
     </div>
+
+    {/* fora de .wrap, como na V3 (:3223-3262): .wrap cria um contexto de empilhamento que prenderia a barra fixa e o modal */}
+    <CampaignBar campaign={campaign} />
+    </>
   )
 }

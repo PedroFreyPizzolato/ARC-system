@@ -34,7 +34,7 @@ export async function loadRules(): Promise<Rules> {
   return mergeRules(EMBEDDED_RULES, data || {})
 }
 
-const RulesContext = createContext<Rules | null>(null)
+export const RulesContext = createContext<Rules | null>(null)
 
 // Carrega as regras uma vez e só monta a ficha depois; até lá fica o fundo vazio, como a V3 durante init().
 export function RulesProvider({ load = loadRules, children }: { load?: () => Promise<Rules>; children: ReactNode }) {

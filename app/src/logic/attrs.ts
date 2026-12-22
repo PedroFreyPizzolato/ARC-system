@@ -41,9 +41,12 @@ export function attrBonus(s: Sheet, attr: Attr): number {
   return base + lb
 }
 
+// CA natural: Brutamontes tem -2 (V3 updateCA :4062)
+export const caBase = (s: Sheet): number => (s.natureza === 'Brutamontes' ? 8 : 10)
+
 // V3 updateCA (:4060), que lê da ficha. A V3 mostra e manda ao Mestre este mesmo número.
 export function caTotal(s: Sheet): number {
-  const baseCA = s.natureza === 'Brutamontes' ? 8 : 10
+  const baseCA = caBase(s)
   const cm = attrBonus(s, 'corpo') + attrBonus(s, 'mente')
   return baseCA + cm + (+s.caImplantes || 0) - (+s.caArmadura || 0) + (+s.caOutros || 0)
 }
