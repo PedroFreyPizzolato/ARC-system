@@ -1,14 +1,9 @@
+import { PERICIAS_DATA_1, PERICIAS_DATA_2 } from '../rules/embedded'
 import { EVO_SKILLS, RANK_SKILL_COUNTS, titleEvo } from '../logic/rankup'
 import type { Rank, Sheet, TitleSkill } from './types'
 
 // Perícias da ficha (V3 :3276-3286). A V3 grava uma entrada para cada uma ao abrir a ficha.
-// A Task 4 move a lista completa (com o subatributo de cada uma) para rules/embedded.ts.
-const PERICIA_NAMES = [
-  'Atletismo', 'Luta', 'Agarrar', 'Intimidação', 'Resistência', 'Tolerância', 'Fôlego', 'Postura',
-  'Acrobacia', 'Furtividade', 'Reflexo', 'Desarme', 'Pontaria', 'Pilotagem', 'Artesanato', 'Operação',
-  'Conhecimento', 'Investigação', 'Decifração', 'Tática', 'Alinhamento', 'Manipulação', 'Presença',
-  'Canalização',
-]
+const PERICIA_NAMES = [...PERICIAS_DATA_1, ...PERICIAS_DATA_2].map((p) => p.name)
 
 const RANKS: readonly string[] = ['C', 'B', 'A', 'S', 'Z']
 

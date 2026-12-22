@@ -1,14 +1,8 @@
 // Contas dos atributos, da CA e das perícias. Cópia tipada de ARC_System_V3.html (:4060-4210), lendo da ficha.
+import { SUB_PARENT } from '../rules/embedded'
 import type { Sheet } from '../sheet/types'
 
 export type Attr = 'corpo' | 'mente' | 'alma'
-
-// V3 :3274. A Task 4 pode mover esta tabela para as regras.
-const SUB_PARENT: Record<string, Attr> = {
-  forca: 'corpo', vigor: 'corpo', agilidade: 'corpo',
-  habilidade: 'mente', sincronia: 'mente', intelecto: 'mente',
-  conexao: 'alma', entendimento: 'alma',
-}
 
 const picksOf = (s: Sheet, attr: Attr): (string | null)[] => s[`${attr}Picks`] ?? []
 
