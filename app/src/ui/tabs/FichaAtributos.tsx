@@ -49,11 +49,7 @@ export function Resumo() {
         </div>
         <div className="field" style={{ minWidth: 140 }}>
           <span className="lbl">CLASSE GERAL</span>
-          {/* a escolha vale também para o seletor da aba Classes (classeGeralSel), como a classe específica */}
-          <select
-            className="inp" id="charClasse" value={s.classe}
-            onChange={(e) => set({ classe: e.target.value, classeGeralSel: e.target.value })}
-          >
+          <select className="inp" id="charClasse" value={s.classe} onChange={(e) => set({ classe: e.target.value })}>
             <option value="">—</option>
             {CLASSES_GERAIS.map((c) => (
               <option key={c} value={c}>{c}</option>

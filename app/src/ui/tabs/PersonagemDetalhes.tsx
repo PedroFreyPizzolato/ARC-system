@@ -24,7 +24,7 @@ export function Natureza() {
             <div className="info-row"><span className="info-key">BUFF</span><span style={{ color: 'var(--green)', fontSize: 'var(--fs-sm)' }}>{nd.buff}</span></div>
             <div className="info-row"><span className="info-key">DEBUFF</span><span style={{ color: 'var(--red)', fontSize: 'var(--fs-sm)' }}>{nd.debuff}</span></div>
             <div className="sep"></div>
-            <SkillCard sk={nd.habUnica} />
+            <SkillCard key={s.natureza} sk={nd.habUnica} />
             <div className="sep"></div>
             <div style={{ fontFamily: MONO, fontSize: 16, color: 'var(--txt-d)', letterSpacing: 1 }}>HP: {nd.hp}</div>
             <div style={{ fontFamily: MONO, fontSize: 16, color: 'var(--txt-d)', letterSpacing: 1, marginTop: 4 }}>STA: {nd.sta}</div>
@@ -92,7 +92,7 @@ export function SkillsSelecionadas() {
     return [
       <div style={{ marginBottom: 4 }} key={attr + level}>
         <span className={'badge ' + badge} style={{ marginBottom: 6, display: 'inline-block' }}>{label} Nv.{level}</span>
-        <SkillCard sk={sk} />
+        <SkillCard key={sub + ':' + sk.name} sk={sk} />
       </div>,
     ]
   })

@@ -19,13 +19,13 @@ function SkillList({ cls, emptyMsg }: { cls: string; emptyMsg: string }) {
   return (
     <>
       {data.skills.map((sk) => (
-        <SkillCard key={sk.name} sk={sk} clsKey={cls + ':' + sk.name} />
+        <SkillCard key={cls + ':' + sk.name} sk={sk} clsKey={cls + ':' + sk.name} />
       ))}
       <div className="sep"></div>
       <div style={{ fontFamily: "'Orbitron',monospace", fontSize: 16, color: 'var(--gold)', letterSpacing: 2, marginBottom: 8 }}>
         ULTIMATE — {data.ultimate.limit || ''}
       </div>
-      <SkillCard sk={data.ultimate} extraClass="ultimate" clsKey={cls + ':' + data.ultimate.name} />
+      <SkillCard key={cls + ':' + data.ultimate.name} sk={data.ultimate} extraClass="ultimate" clsKey={cls + ':' + data.ultimate.name} />
     </>
   )
 }
@@ -36,10 +36,11 @@ function ClasseGeral() {
     <Panel title="CLASSE GERAL">
       <div className="field mb8">
         <span className="lbl">CLASSE</span>
-        {/* a escolha vale também para a CLASSE GERAL do resumo da Ficha */}
+        {/* V3 :3106 + renderClasseGeral: grava só classeGeralSel (não mexe em `classe`). A V3 lê
+            `valor || S.classeGeralSel`, então "— SELECIONAR —" não limpa: a escolha salva continua. */}
         <select
           className="inp" id="classeGeralSel" value={s.classeGeralSel}
-          onChange={(e) => set({ classe: e.target.value, classeGeralSel: e.target.value })}
+          onChange={(e) => e.target.value && set({ classeGeralSel: e.target.value })}
         >
           <option value="">— SELECIONAR —</option>
           {withSaved(CLASSES_GERAIS, s.classeGeralSel).map((c) => (
@@ -61,10 +62,11 @@ function ClasseEspecifica() {
     <Panel title="CLASSE ESPECÍFICA" className="panel-purple">
       <div className="field mb8">
         <span className="lbl">CLASSE (baseada na natureza)</span>
-        {/* grava os mesmos campos que o seletor do resumo: classeEsp e classeEspSel */}
+        {/* V3 :3129 + renderClasseEsp: grava só classeEspSel (o seletor do resumo grava também classeEsp).
+            Como na classe geral, "— SELECIONAR —" não limpa a escolha salva. */}
         <select
           className="inp" id="classeEspSel" value={opts.includes(s.classeEspSel) ? s.classeEspSel : ''}
-          onChange={(e) => set({ classeEsp: e.target.value, classeEspSel: e.target.value })}
+          onChange={(e) => e.target.value && set({ classeEspSel: e.target.value })}
         >
           <option value="">— SELECIONAR —</option>
           {opts.map((c) => (

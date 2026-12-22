@@ -89,35 +89,83 @@ describe('Classes', () => {
     expect($$(container, '#classeGeralSkills .skill-card')[1].className).not.toContain('selected')
   })
 
-  it('a classe geral escolhida na aba Classes também vale para o resumo e vice-versa', async () => {
+  it('V3: a classe geral da aba Classes e a do resumo são independentes; "— SELECIONAR —" não limpa', async () => {
     const { container } = renderApp()
     expect($(container, '#classeGeralSkills').textContent).toBe('Selecione uma classe.')
     await userEvent.selectOptions($(container, '#classeGeralSel'), 'Tático')
-    expect(saved()).toMatchObject({ classe: 'Tático', classeGeralSel: 'Tático' })
-    expect(val(container, '#charClasse')).toBe('Tático')
+    expect(saved().classeGeralSel).toBe('Tático')
+    expect(saved().classe).toBe('') // a aba Classes não mexe na classe do resumo
+    expect(val(container, '#charClasse')).toBe('')
     await userEvent.selectOptions($(container, '#charClasse'), 'Combatente')
-    expect(saved()).toMatchObject({ classe: 'Combatente', classeGeralSel: 'Combatente' })
-    expect(val(container, '#classeGeralSel')).toBe('Combatente')
-    expect($(container, '#classeGeralSkills .sk-name').textContent).toBe('Treinamento Militar')
+    expect(saved()).toMatchObject({ classe: 'Combatente', classeGeralSel: 'Tático' })
+    expect(val(container, '#classeGeralSel')).toBe('Tático')
+    // escolher o item vazio mantém a escolha salva (a V3 volta ao valor salvo)
+    await userEvent.selectOptions($(container, '#classeGeralSel'), '')
+    expect(saved().classeGeralSel).toBe('Tático')
+    expect(val(container, '#classeGeralSel')).toBe('Tático')
+    expect($$(container, '#classeGeralSkills .skill-card').length).toBeGreaterThan(1)
   })
 
-  it('a classe específica segue a natureza e grava classeEsp e classeEspSel juntos', async () => {
+  it('V3: a classe específica da aba Classes grava só classeEspSel; a do resumo grava classeEsp e classeEspSel', async () => {
     seed({ natureza: 'Velocista' })
     const { container } = renderApp()
     expect($(container, '#classeEspSkills').textContent).toBe('Selecione uma classe específica.')
     const opts = $$(container, '#classeEspSel option').map((o) => o.textContent)
     expect(opts).toEqual(['— SELECIONAR —', 'Batedor Cinético', 'Predador'])
     await userEvent.selectOptions($(container, '#classeEspSel'), 'Predador')
-    expect(saved()).toMatchObject({ classeEsp: 'Predador', classeEspSel: 'Predador' })
-    expect(val(container, '#charClasseEsp')).toBe('Predador')
+    expect(saved()).toMatchObject({ classeEsp: '', classeEspSel: 'Predador' })
     expect($$(container, '#classeEspSkills .skill-card').length).toBeGreaterThan(1)
-    // do resumo para a aba
     await userEvent.selectOptions($(container, '#charClasseEsp'), 'Batedor Cinético')
+    expect(saved()).toMatchObject({ classeEsp: 'Batedor Cinético', classeEspSel: 'Batedor Cinético' })
     expect(val(container, '#classeEspSel')).toBe('Batedor Cinético')
-    // voltar para "—" limpa os dois
-    await userEvent.selectOptions($(container, '#classeEspSel'), '')
+    // do resumo, "—" limpa os dois (V3 :2507)
+    await userEvent.selectOptions($(container, '#charClasseEsp'), '')
     expect(saved()).toMatchObject({ classeEsp: '', classeEspSel: '' })
     expect($(container, '#classeEspSkills').textContent).toBe('Selecione uma classe específica.')
+    // na aba Classes o item vazio não limpa a escolha salva
+    await userEvent.selectOptions($(container, '#classeEspSel'), 'Predador')
+    await userEvent.selectOptions($(container, '#classeEspSel'), '')
+    expect(saved().classeEspSel).toBe('Predador')
+  })
+
+  it('trocar de classe renova o cartão da ULTIMATE (ação e custo da skill nova)', async () => {
+    seed({ classeGeralSel: 'Sobrevivente' })
+    const { container } = renderApp()
+    const ult = () => $(container, '#classeGeralSkills .skill-card.ultimate')
+    const data = EMBEDDED_RULES.CLASS_DATA
+    expect((ult().querySelector('.action-sel') as HTMLSelectElement).value).toBe(data.Sobrevivente.ultimate.action)
+    // o usuário mexe no cartão da classe A
+    await userEvent.selectOptions($(ult(), '.action-sel'), 'Livre')
+    await userEvent.selectOptions($(container, '#classeGeralSel'), 'Combatente')
+    const u = data.Combatente.ultimate
+    expect($(ult(), '.sk-name').textContent).toBe(u.name)
+    expect((ult().querySelector('.action-sel') as HTMLSelectElement).value).toBe(u.action)
+    expect((ult().querySelector('.cost-inp') as HTMLInputElement).value).toBe(u.cost || '')
+  })
+
+  it('trocar a natureza renova o cartão da habilidade única', async () => {
+    seed({ natureza: 'Brutamontes' })
+    const { container } = renderApp()
+    const card = () => $(container, '#naturezaDetail .skill-card')
+    await userEvent.selectOptions($(card(), '.action-sel'), 'Livre')
+    await userEvent.selectOptions($(container, '#charNatureza'), 'Guerreiro')
+    const h = EMBEDDED_RULES.NATURE_DATA.Guerreiro.habUnica
+    expect($(card(), '.sk-name').textContent).toBe(h.name)
+    expect((card().querySelector('.action-sel') as HTMLSelectElement).value).toBe(h.action)
+    expect((card().querySelector('.cost-inp') as HTMLInputElement).value).toBe(h.cost || '')
+  })
+
+  it('trocar a escolha de subatributo no mesmo nível renova o cartão', async () => {
+    seed({ corpo: 1, corpoPicks: ['forca'] })
+    const { container } = renderApp()
+    const card = () => $(container, '#attrSkillDetail .skill-card')
+    await userEvent.selectOptions($(card(), '.action-sel'), 'Livre')
+    const vigor = $$(container, '#corpoPicks .pick-btn').find((b) => b.textContent?.startsWith('Vigor')) as HTMLElement
+    await userEvent.click(vigor)
+    const sk = EMBEDDED_RULES.SUBATTR_SKILLS.vigor[0]
+    expect($(card(), '.sk-name').textContent).toBe(sk.name)
+    expect((card().querySelector('.action-sel') as HTMLSelectElement).value).toBe(sk.action)
+    expect((card().querySelector('.cost-inp') as HTMLInputElement).value).toBe(sk.cost || '')
   })
 
   it('o cartão de skill: Passiva desabilita e limpa o custo; a ação é editável sem gravar na ficha', async () => {
