@@ -96,7 +96,7 @@ function fixPicks(picks: unknown, value: unknown): (string | null)[] {
   return out
 }
 
-function fillSkills(skills: unknown, count: number): TitleSkill[] {
+export function fillSkills(skills: unknown, count: number): TitleSkill[] {
   const out = [...list(skills)] as TitleSkill[]
   for (let k = out.length; k < count; k++) out.push({ name: `Skill ${k + 1}`, action: 'Passiva', cost: '', desc: '' })
   return out

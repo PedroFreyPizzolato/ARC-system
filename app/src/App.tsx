@@ -9,12 +9,14 @@ import { persist } from './sheet/persist'
 import { useSheet } from './sheet/store'
 import CampaignBar from './ui/CampaignBar'
 import { arcDialog } from './ui/Dialog'
+import { applyTheme, fillEmbers } from './ui/rankTheme'
 import Arsenal from './ui/tabs/Arsenal'
 import Classes from './ui/tabs/Classes'
 import Ficha from './ui/tabs/Ficha'
 import Notas from './ui/tabs/Notas'
 import Personagem from './ui/tabs/Personagem'
 import Regras from './ui/tabs/Regras'
+import Titulos from './ui/tabs/Titulos'
 
 const TABS = [
   { id: 'ficha', label: 'FICHA' },
@@ -36,6 +38,9 @@ export default function App() {
   const [saved, setSaved] = useState(false)
   const [imported, setImported] = useState(false)
   const timers = useRef<number[]>([])
+  // V3 updateHeader (:4045): o tema do ARC segue o Rank e a Evolução da ficha
+  useEffect(() => applyTheme(s), [s])
+  useEffect(fillEmbers, [])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
   const flash = (set: (v: boolean) => void) => {
     set(true)
@@ -144,6 +149,7 @@ export default function App() {
         >
           {t.id === 'ficha' && <Ficha />}
           {t.id === 'personagem' && <Personagem />}
+          {t.id === 'titulos' && <Titulos />}
           {t.id === 'classes' && <Classes />}
           {t.id === 'arsenal' && <Arsenal />}
           {t.id === 'regras' && <Regras />}
