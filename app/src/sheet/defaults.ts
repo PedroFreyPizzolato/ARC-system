@@ -1,3 +1,4 @@
+import { EVO_SKILLS, RANK_SKILL_COUNTS, titleEvo } from '../logic/rankup'
 import type { Rank, Sheet, TitleSkill } from './types'
 
 // Perícias da ficha (V3 :3276-3286). A V3 grava uma entrada para cada uma ao abrir a ficha.
@@ -10,8 +11,6 @@ const PERICIA_NAMES = [
 ]
 
 const RANKS: readonly string[] = ['C', 'B', 'A', 'S', 'Z']
-const RANK_SKILL_COUNTS: Record<Rank, number> = { C: 1, B: 2, A: 3, S: 5, Z: 5 }
-const EVO_SKILLS = [5, 4, 2] // skills por forma de um Título de Rank S: Base, Evolução, Super Evolução
 
 // V3 :3669. S.rank pode vir de JSON importado: só aceita um Rank conhecido.
 export function validRank(r: unknown): Rank {
@@ -107,8 +106,6 @@ function fillSkills(skills: unknown, count: number): TitleSkill[] {
   for (let k = out.length; k < count; k++) out.push({ name: `Skill ${k + 1}`, action: 'Passiva', cost: '', desc: '' })
   return out
 }
-
-const titleEvo = (t: unknown): number => Math.min(2, Math.max(0, parseInt(String(rec(t).evo), 10) || 0))
 
 export function normalizeLikeV3(s: Sheet): Sheet {
   const o: Obj = { ...s }
