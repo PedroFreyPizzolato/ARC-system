@@ -51,6 +51,8 @@ export interface Implant {
   qual: string
   membro: string
   eff: string
+  // texto da caixa de IMPLANTES DETALHADOS (aba Personagem); só existe depois que a pessoa digita
+  detail?: string
   durCur: string
   durMax: string
 }

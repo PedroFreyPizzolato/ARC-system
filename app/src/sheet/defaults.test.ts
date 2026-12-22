@@ -129,6 +129,18 @@ describe('loadSheet', () => {
   })
 })
 
+describe('detalhe do implante', () => {
+  it('linha sem `detail` não ganha a chave; com `detail` (texto) ele fica', () => {
+    const s = loadSheet(JSON.stringify({
+      implBli: [{ name: 'A', eff: 'e' }, { name: 'B', detail: 'meu texto' }, { name: 'C', detail: 5 }],
+    }))
+    expect('detail' in s.implBli[0]).toBe(false)
+    expect(s.implBli[1].detail).toBe('meu texto')
+    expect('detail' in s.implBli[2]).toBe(false)
+    expect(loadSheet(JSON.stringify(s))).toEqual(s)
+  })
+})
+
 describe('ficha antiga (legado)', () => {
   const legado = JSON.parse(readFileSync(join(root, '../test/fixtures/legado.json'), 'utf8')) as Record<string, unknown>
   const s = loadSheet(JSON.stringify(legado))

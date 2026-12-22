@@ -149,6 +149,8 @@ export function normalizeLikeV3(s: Sheet): Sheet {
       const im = rec(x)
       return {
         name: txt(im.name || ''), qual: txt(im.qual || ''), membro: txt(im.membro || ''), eff: area(im.eff || ''),
+        // `detail` não existe na V3: só entra na linha quando a ficha já o traz como texto
+        ...(typeof im.detail === 'string' ? { detail: area(im.detail) } : {}),
         durCur: numInput(im.durCur), durMax: numInput(im.durMax),
       }
     })

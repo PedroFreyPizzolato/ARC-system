@@ -439,6 +439,45 @@ describe('Personagem: painéis de detalhe', () => {
     expect(w.querySelector('i')).toBeNull()
   })
 
+  it('IMPLANTES DETALHADOS grava o texto em `detail` e ele volta ao reabrir a ficha', async () => {
+    seed({ implBli: [implant('Placa', { eff: 'blinda' })] })
+    const a = renderApp()
+    const box = () => $(a.container, '#implDetailWrap textarea') as HTMLTextAreaElement
+    expect(box().value).toBe('blinda') // sem `detail`, mostra a descrição, como a V3
+    await userEvent.clear(box())
+    await userEvent.type(box(), 'tier 3')
+    expect(saved().implBli[0]).toMatchObject({ eff: 'blinda', detail: 'tier 3' })
+    expect(box().value).toBe('tier 3')
+    a.unmount()
+    const b = renderApp()
+    expect(($(b.container, '#implDetailWrap textarea') as HTMLTextAreaElement).value).toBe('tier 3')
+    expect(val(b.container, '#implBliWrap .impl-eff')).toBe('blinda') // a descrição do Arsenal não muda
+  })
+
+  it('IMPLANTES DETALHADOS: dois implantes com o mesmo nome recebem o mesmo detalhe', async () => {
+    seed({
+      implBli: [implant('Placa', { eff: 'a' })],
+      implSup: [implant('Placa', { eff: 'b' }), implant('Outro', { eff: 'c' })],
+      implSUP: [implant('Placa', { eff: 'legado' })],
+    })
+    const { container } = renderApp()
+    const box = $(container, '#implDetailWrap textarea') as HTMLTextAreaElement
+    await userEvent.type(box, 'x')
+    const s = saved()
+    expect(s.implBli[0].detail).toBe('legadox') // 1ª caixa mostra a descrição do 1º da lista (implSUP)
+    expect(s.implSup[0].detail).toBe('legadox')
+    expect((s.implSUP as { detail?: string }[])[0].detail).toBe('legadox')
+    expect('detail' in s.implSup[1]).toBe(false) // outro nome: intacto
+  })
+
+  it('editar o implante no Arsenal mantém o `detail`', async () => {
+    seed({ implSup: [implant('Garra', { detail: 'meu texto' })] })
+    const { container } = renderApp()
+    await userEvent.type($(container, '#implSupWrap .impl-name'), 'X')
+    await userEvent.type($(container, '#implSupWrap .impl-eff'), 'Y')
+    expect(saved().implSup[0]).toMatchObject({ name: 'GarraX', eff: 'Y', detail: 'meu texto' })
+  })
+
   it('IMPLANTES DETALHADOS vazio mostra a mensagem', () => {
     const { container } = renderApp()
     expect($(container, '#implDetailWrap').textContent).toBe('Adicione implantes na aba Arsenal para detalhar aqui.')

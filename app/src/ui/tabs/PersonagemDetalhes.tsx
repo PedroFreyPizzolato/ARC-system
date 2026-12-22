@@ -36,19 +36,28 @@ export function Natureza() {
 }
 
 // Chaves de implantes de versões antigas da ficha (implSUP, implINF, implINT) também entram, antes das atuais.
+const IMPL_KEYS = ['implSUP', 'implINF', 'implINT', 'implBli', 'implSup', 'implInf', 'implInt']
 function allImplants(s: Record<string, unknown>): Implant[] {
-  const keys = ['implSUP', 'implINF', 'implINT', 'implBli', 'implSup', 'implInf', 'implInt']
-  return keys.flatMap((k) => (Array.isArray(s[k]) ? (s[k] as Implant[]) : []))
+  return IMPL_KEYS.flatMap((k) => (Array.isArray(s[k]) ? (s[k] as Implant[]) : []))
 }
 
 export function ImplantesDetalhados() {
-  const { s } = useSheet()
+  const { s, update } = useSheet()
   const seen = new Set<string>()
   const unique = allImplants(s).filter((im) => {
     if (!im || !im.name || seen.has(im.name)) return false
     seen.add(im.name)
     return true
   })
+  const setDetail = (name: string, detail: string) =>
+    update((d) => {
+      const next: Record<string, unknown> = { ...d }
+      for (const k of IMPL_KEYS) {
+        const rows = d[k]
+        if (Array.isArray(rows)) next[k] = rows.map((im: Implant) => (im && im.name === name ? { ...im, detail } : im))
+      }
+      return next as typeof d
+    })
   return (
     <Panel title="IMPLANTES DETALHADOS" className="panel-purple">
       <div id="implDetailWrap">
@@ -58,9 +67,10 @@ export function ImplantesDetalhados() {
           unique.map((im) => (
             <div className="impl-slot" style={{ gridTemplateColumns: '1fr', marginBottom: 6 }} key={im.name}>
               <div><span className="impl-lbl">{im.name}</span></div>
-              {/* como na V3, esta caixa não está ligada ao implante: o que se digita aqui não é gravado */}
+              {/* a V3 não gravava esta caixa (diferença nº 24); aqui o texto vai em `detail` de todo implante com este nome */}
               <textarea
-                className="inp mt4" key={im.eff} defaultValue={im.eff}
+                className="inp mt4" value={typeof im.detail === 'string' ? im.detail : im.eff}
+                onChange={(e) => setDetail(im.name, e.target.value)}
                 placeholder="Detalhes, bônus, tier..." style={{ minHeight: 50 }}
               />
             </div>
