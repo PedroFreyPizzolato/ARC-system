@@ -148,7 +148,8 @@ fs.mkdirSync(outDir, { recursive: true })
 
 const server = await serve()
 const base = `http://127.0.0.1:${server.address().port}`
-const browser = await chromium.launch()
+// Um Chromium por ficha: depois de muitas capturas inteiras seguidas ele passava a falhar em Page.captureScreenshot.
+let browser = null
 let failures = 0
 const fail = (msg) => {
   failures++
@@ -173,6 +174,10 @@ function compareSaved(label, v3Obj, appObj, orig) {
     console.log(`  OK    ${label}${acc ? ` (aceitas: ${acc})` : ''}`)
   }
 }
+
+// Nada pode travar em silêncio: passou do prazo, falha com o nome da etapa.
+const within = (ms, what, p) =>
+  Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`travou em: ${what} (${ms} ms)`)), ms).unref())])
 
 // Abre uma das duas versões numa página nova (contexto limpo, rede de fora cortada).
 async function open(kind, raw) {
@@ -199,8 +204,17 @@ const exportJson = async (page) => {
 const stored = (page) => page.evaluate(() => localStorage.getItem('arc_v1'))
 
 // Imagem lado a lado + % de pixels diferentes, desenhados numa página à parte.
-async function sideBySide(helper, a, b, file) {
-  const r = await helper.evaluate(
+// Uma página nova por imagem (e fechada ao fim): as capturas inteiras são enormes e acumulavam memória numa só.
+async function sideBySide(helperCtx, a, b, file) {
+  try {
+    return await sideBySideOnce(helperCtx, a, b, file)
+  } catch {
+    return await sideBySideOnce(helperCtx, a, b, file) // máquina cheia de memória: uma segunda tentativa
+  }
+}
+async function sideBySideOnce(helperCtx, a, b, file) {
+  const helper = await helperCtx.newPage()
+  const r = await within(90000, 'lado a lado', helper.evaluate(
     async ([a, b]) => {
       const load = (src) => new Promise((res) => Object.assign(new Image(), { onload() { res(this) }, src }))
       const [ia, ib] = await Promise.all([load(a), load(b)])
@@ -230,15 +244,19 @@ async function sideBySide(helper, a, b, file) {
       return { png: both.toDataURL('image/png'), pct: (100 * n) / (w * h), hA: ia.height, hB: ib.height }
     },
     [a, b],
-  )
+  ))
+  await helper.close().catch(() => {})
   fs.writeFileSync(file, Buffer.from(r.png.split(',')[1], 'base64'))
   return r
 }
 
 try {
-  const helperCtx = await browser.newContext()
-  const helper = await helperCtx.newPage()
-  for (const fx of fixtures) {
+  // Falha de infraestrutura (Chromium sem memória: captura que estoura o prazo) repete a ficha uma vez.
+  // As falhas de paridade (`fail`) da tentativa que deu erro são descartadas junto.
+  const runFixture = async (fx) => {
+    await browser?.close()
+    browser = await chromium.launch()
+    const helperCtx = await browser.newContext()
     console.log(`\n== ${fx.name}`)
     const raw = fs.readFileSync(fx.file, 'utf8')
     const dir = path.join(outDir, fx.name)
@@ -253,9 +271,10 @@ try {
         await page.getByRole('button', { name: tab, exact: true }).click()
         await page.waitForTimeout(800) // transições da V3 (barras: .4s)
         const file = path.join(dir, `${tab.toLowerCase()}-${k}.png`)
-        shots[k] = (await page.screenshot({ path: file, fullPage: true })).toString('base64')
+        const shoot = () => within(60000, `captura ${k} ${tab}`, page.screenshot({ path: file, fullPage: true }))
+        shots[k] = (await shoot().catch(shoot)).toString('base64') // uma segunda tentativa: o Chromium às vezes recusa a primeira
       }
-      const r = await sideBySide(helper, 'data:image/png;base64,' + shots.v3, 'data:image/png;base64,' + shots.app, path.join(dir, `${tab.toLowerCase()}-lado.png`))
+      const r = await sideBySide(helperCtx, 'data:image/png;base64,' + shots.v3, 'data:image/png;base64,' + shots.app, path.join(dir, `${tab.toLowerCase()}-lado.png`))
       console.log(`  aba ${tab.padEnd(10)} altura V3 ${r.hA}px, app ${r.hB}px, pixels diferentes ${r.pct.toFixed(1)}%`)
     }
     await v3.page.getByRole('button', { name: 'FICHA', exact: true }).click()
@@ -291,10 +310,20 @@ try {
     }
     await v3.ctx.close()
     await app.ctx.close()
+    await helperCtx.close()
   }
-  await helperCtx.close()
+  for (const fx of fixtures) {
+    const before = failures
+    try {
+      await runFixture(fx)
+    } catch (e) {
+      failures = before
+      console.log(`  (travou: ${e.message.split('\n')[0]}; repetindo a ficha)`)
+      await runFixture(fx)
+    }
+  }
 } finally {
-  await browser.close()
+  await browser?.close()
   server.close()
 }
 
