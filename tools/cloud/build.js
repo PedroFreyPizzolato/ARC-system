@@ -4,6 +4,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execSync } = require('node:child_process');
 const root = path.join(__dirname, '../..');
+// Um build de emulador (VITE_EMULATORS=1) aponta o app para 127.0.0.1 e expõe window.__arc: nunca pode ir ao ar.
+if (process.env.VITE_EMULATORS) {
+  console.error('ERRO: a variável VITE_EMULATORS está definida; um build de emulador não pode ser publicado. Rode `unset VITE_EMULATORS` (ou remova-a do ambiente) e tente de novo.');
+  process.exit(1);
+}
 fs.rmSync(path.join(root, 'public'), { recursive: true, force: true });
 execSync('npm --prefix app run build', { cwd: root, stdio: 'inherit' });
 fs.copyFileSync(path.join(root, 'ARC_System_V3.html'), path.join(root, 'public/v3.html'));

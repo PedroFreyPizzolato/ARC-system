@@ -2,7 +2,6 @@ import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type 
 import { onValue, ref, runTransaction, serverTimestamp, type DatabaseReference } from 'firebase/database'
 import { useSyncExternalStore } from 'react'
 import { downloadChar } from '../logic/download'
-import { loadSheet } from '../sheet/defaults'
 import { onPersist, SAVE_KEY, stopPersist } from '../sheet/persist'
 import { arcDialog } from '../ui/Dialog'
 import { cloudDecide, type CloudMeta } from './decide'
@@ -298,8 +297,9 @@ function connect(): void {
   }
 }
 
-// Chamar uma vez, antes de montar o app: precisa estar inscrito no persist antes da primeira edição.
-export function startCloud(): void {
+// Chamado pelo SheetProvider (onLoaded) com a ficha que ele acabou de carregar, antes de qualquer edição chegar
+// ao persist: a V3 só ligava a nuvem no fim do init(), depois de ter a ficha na tela. `json` é essa mesma ficha.
+export function startCloud(json: string): void {
   if (started) return
   started = true
   try {
@@ -307,7 +307,7 @@ export function startCloud(): void {
   } catch {
     /* meta corrompida: começa sem */
   }
-  C.lastJson = JSON.stringify(loadSheet(localStorage.getItem(SAVE_KEY)))
+  C.lastJson = json
   onPersist(changed)
   // Trocou de app/aba no celular: envia já, sem esperar a pausa de digitação.
   document.addEventListener('visibilitychange', () => {

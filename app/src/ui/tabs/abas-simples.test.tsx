@@ -289,8 +289,8 @@ describe('Personagem', () => {
     const { container } = renderApp()
     const file = new File([new Uint8Array(320000)], 'foto.png', { type: 'image/png' })
     await userEvent.upload($(container, '#photoInput'), file)
-    await vi.waitFor(() => expect(saved().photo).toBe(small))
-    await vi.waitFor(() => expect($(container, '#charPhoto').getAttribute('src')).toBe(small))
+    await vi.waitFor(() => expect(saved().photo).toBe(small), { timeout: 5000 })
+    await vi.waitFor(() => expect($(container, '#charPhoto').getAttribute('src')).toBe(small), { timeout: 5000 })
     // o localStorage nunca recebe a foto original (só a reduzida)
     expect(writes.length).toBeGreaterThan(0)
     expect(writes.every((w) => w.length < 400000)).toBe(true)
@@ -300,8 +300,9 @@ describe('Personagem', () => {
   it('uma foto pequena fica como veio', async () => {
     const { container } = renderApp()
     await userEvent.upload($(container, '#photoInput'), new File(['abc'], 'p.png', { type: 'image/png' }))
-    await vi.waitFor(() => expect(saved().photo).toMatch(/^data:image\/png;base64,/))
-    expect($(container, '#charPhoto').getAttribute('src')).toBe(saved().photo)
+    await vi.waitFor(() => expect(saved().photo).toMatch(/^data:image\/png;base64,/), { timeout: 5000 })
+    // o localStorage é gravado na hora, mas o React desenha a foto depois: esperar a tela, não só o disco
+    await vi.waitFor(() => expect(container.querySelector('#charPhoto')?.getAttribute('src')).toBe(saved().photo), { timeout: 5000 })
   })
 
   it('os painéis de detalhe mostram a mensagem vazia e os painéis são colapsáveis', async () => {

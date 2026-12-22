@@ -13,7 +13,9 @@ export interface SheetApi {
 
 const SheetContext = createContext<SheetApi | null>(null)
 
-export function SheetProvider({ children }: { children: ReactNode }) {
+// onLoaded: chamado uma vez com a ficha carregada (JSON), quando o persist já está ligado e antes de qualquer edição
+// pendente ser gravada; é por onde a nuvem começa (ver cloud.ts startCloud).
+export function SheetProvider({ children, onLoaded }: { children: ReactNode; onLoaded?: (json: string) => void }) {
   const [initial] = useState(() => {
     const s = loadSheet(localStorage.getItem(SAVE_KEY))
     return { s, json: JSON.stringify(s) }
@@ -33,8 +35,10 @@ export function SheetProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     startPersist(initial.json)
+    onLoaded?.(initial.json)
     persist(JSON.stringify(cur.current)) // edição de um filho antes do provider montar
     return stopPersist
+    // onLoaded só vale na abertura: o efeito não religa se a função mudar
   }, [initial])
 
   // V3 shrinkSavedPhoto (:5431): na abertura e depois de importar, reduz foto grande demais para o localStorage

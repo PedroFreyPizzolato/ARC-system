@@ -8,14 +8,13 @@ export default function EmulatorHook() {
   const { ready } = useCloud()
   const cur = useRef(s)
   cur.current = s
+  // window.__arc só nasce quando a nuvem inicia (depois da ficha montada): religa quando `ready` vira true
   useEffect(() => {
     const api = window.__arc
     if (!api) return
     api.sheet = () => cur.current
     api.update = (patch) => update((d) => ({ ...d, ...patch }))
-  }, [update])
-  useEffect(() => {
-    if (window.__arc) window.__arc.ready = ready
-  }, [ready])
+    api.ready = ready
+  }, [update, ready])
   return null
 }

@@ -6,12 +6,10 @@ import { startCloud } from './cloud/cloud'
 import { RulesProvider } from './rules/RulesContext'
 import { SheetProvider } from './sheet/store'
 
-startCloud()
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RulesProvider>
-      <SheetProvider>
+      <SheetProvider onLoaded={startCloud}>
         <App />
       </SheetProvider>
     </RulesProvider>
