@@ -309,7 +309,7 @@ describe('Personagem', () => {
     expect($(container, '#naturezaDetail').textContent).toBe('Selecione uma natureza na aba Ficha.')
     expect($(container, '#implDetailWrap').textContent).toBe('Adicione implantes na aba Arsenal para detalhar aqui.')
     expect($(container, '#attrSkillDetail').textContent).toBe(
-      'Distribua pontos nos atributos na aba Ficha para ver as skills disponíveis.',
+      'Distribua pontos nos atributos na aba Ficha.',
     )
     const titles = $$(container, '#tab-personagem .panel-title').map((t) => t.textContent)
     expect(titles).toEqual([

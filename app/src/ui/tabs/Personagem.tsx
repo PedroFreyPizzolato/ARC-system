@@ -5,6 +5,7 @@ import { useSheet } from '../../sheet/store'
 import type { Sheet } from '../../sheet/types'
 import { StrNumField } from '../Field'
 import Panel from '../Panel'
+import { ImplantesDetalhados, Natureza, SkillsSelecionadas } from './PersonagemDetalhes'
 
 type TextKey = 'fullName' | 'gender' | 'hair' | 'eyes' | 'skin' | 'marks' | 'personality' | 'dream' | 'bonds' | 'qualities' | 'flaws'
 type NumKey = 'age' | 'height' | 'weight'
@@ -92,9 +93,6 @@ function Personalidade() {
   )
 }
 
-// Os detalhes de Natureza, Implantes e Atributos (V3 updateNaturezaPanel :4402, updateImplantDetail :4742,
-// updateAttrSkillDetail :4552) usam o cartão de skill da aba Classes e entram na Task 11: até lá os
-// painéis mostram a mensagem vazia da V3.
 export default function Personagem() {
   return (
     <div className="g2" style={{ gap: 14 }}>
@@ -103,21 +101,9 @@ export default function Personagem() {
         <Personalidade />
       </div>
       <div className="col">
-        <Panel title="NATUREZA" className="panel-purple">
-          <div id="naturezaDetail">
-            <div className="empty-msg">Selecione uma natureza na aba Ficha.</div>
-          </div>
-        </Panel>
-        <Panel title="IMPLANTES DETALHADOS" className="panel-purple">
-          <div id="implDetailWrap">
-            <div className="empty-msg">Adicione implantes na aba Arsenal para detalhar aqui.</div>
-          </div>
-        </Panel>
-        <Panel title="ATRIBUTOS — SKILLS SELECIONADAS">
-          <div id="attrSkillDetail">
-            <div className="empty-msg">Distribua pontos nos atributos na aba Ficha para ver as skills disponíveis.</div>
-          </div>
-        </Panel>
+        <Natureza />
+        <ImplantesDetalhados />
+        <SkillsSelecionadas />
       </div>
     </div>
   )

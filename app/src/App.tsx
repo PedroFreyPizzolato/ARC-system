@@ -9,6 +9,8 @@ import { persist } from './sheet/persist'
 import { useSheet } from './sheet/store'
 import CampaignBar from './ui/CampaignBar'
 import { arcDialog } from './ui/Dialog'
+import Arsenal from './ui/tabs/Arsenal'
+import Classes from './ui/tabs/Classes'
 import Ficha from './ui/tabs/Ficha'
 import Notas from './ui/tabs/Notas'
 import Personagem from './ui/tabs/Personagem'
@@ -142,6 +144,8 @@ export default function App() {
         >
           {t.id === 'ficha' && <Ficha />}
           {t.id === 'personagem' && <Personagem />}
+          {t.id === 'classes' && <Classes />}
+          {t.id === 'arsenal' && <Arsenal />}
           {t.id === 'regras' && <Regras />}
           {t.id === 'notas' && <Notas />}
         </div>
