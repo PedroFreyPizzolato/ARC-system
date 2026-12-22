@@ -239,7 +239,9 @@ describe('Ficha: combate', () => {
     await userEvent.click(plus)
     await userEvent.click(plus)
     expect($(container, '#coberturaLabel').textContent).toBe('PARCIAL')
-    expect($(container, '#coberturaDesc').textContent).toContain('-5 no acerto')
+    expect($(container, '#coberturaDesc').textContent).toBe(
+      'Ataques à distância tem -5 no acerto e ataques adjacentes tem uma chance de 15 de falhar',
+    )
     expect(saved().cobertura).toBe(2)
   })
 
@@ -278,6 +280,16 @@ describe('Ficha: combate', () => {
     expect($(container, '#coringaVal').textContent).toBe('2')
     expect(saved().coringaCur).toBe(2)
     expect(saved().falaCur).toBe(2)
+  })
+
+  it('Fala com máximo 0: ↺ dá 0 / 0 (não 1)', async () => {
+    seed({ falaMax: 0, falaCur: 0 })
+    const { container } = renderApp()
+    const fala = $(container, '#falaVal').parentElement!
+    await userEvent.click(within(fala).getByTitle('Resetar'))
+    expect($(container, '#falaVal').textContent).toBe('0')
+    expect(input(container, 'falaMax').value).toBe('0')
+    expect(saved().falaCur).toBe(0)
   })
 
   it('Ações em 0 ficam 0; campo vazio vira 1', async () => {

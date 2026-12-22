@@ -17,7 +17,7 @@ const pct = (cur: number, max: number) => clamp(((+cur || 0) / (+max || 1)) * 10
 const COBERTURA_LEVELS = [
   { name: 'NENHUMA', desc: 'Sem cobertura no momento.' },
   { name: 'LEVE', desc: 'Todos ataques a distância tem -2 no acerto contra você' },
-  { name: 'PARCIAL', desc: 'Ataques à distância tem -5 no acerto e ataques adjacentes tem uma chance de 15 de falha' },
+  { name: 'PARCIAL', desc: 'Ataques à distância tem -5 no acerto e ataques adjacentes tem uma chance de 15 de falhar' },
   { name: 'TOTAL', desc: 'Ataques à distância não te acertam e ataques adjacentes causam -5 no dano e tem uma chance de 35 de falha' },
 ]
 
@@ -273,11 +273,11 @@ export function Acoes({ children }: { children?: ReactNode }) {
         <div className="field">
           <span className="lbl">FALA</span>
           <div className="attr-ctrl">
-            <button className="c-btn" onClick={() => update((d) => ({ ...d, falaCur: clamp(d.falaCur - 1, 0, d.falaMax || 1) }))}>−</button>
+            <button className="c-btn" onClick={() => update((d) => ({ ...d, falaCur: clamp(d.falaCur - 1, 0, d.falaMax) }))}>−</button>
             <span className="c-val" id="falaVal">{s.falaCur}</span>
             <span style={SLASH_STYLE}>/</span>
             <NumField id="falaMax" min={0} style={MAX_INP_STYLE} value={s.falaMax} fallback={1} keepZero onValue={(n) => set({ falaMax: n })} />
-            <button className="c-btn btn-sm" title="Resetar" onClick={() => update((d) => ({ ...d, falaCur: d.falaMax || 1 }))}>↺</button>
+            <button className="c-btn btn-sm" title="Resetar" onClick={() => update((d) => ({ ...d, falaCur: d.falaMax }))}>↺</button>
           </div>
         </div>
         <div className="field">
