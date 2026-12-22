@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { useCampaign } from './campaign/useCampaign'
 import { useCloud } from './cloud/cloud'
 import EmulatorHook from './cloud/EmulatorHook'
 import { EMULATORS } from './cloud/firebase'
@@ -6,6 +7,7 @@ import { downloadChar } from './logic/download'
 import { loadSheet } from './sheet/defaults'
 import { persist } from './sheet/persist'
 import { useSheet } from './sheet/store'
+import CampaignBar from './ui/CampaignBar'
 import { arcDialog } from './ui/Dialog'
 
 const TABS = [
@@ -24,6 +26,7 @@ export default function App() {
   const [tab, setTab] = useState<TabId>('ficha')
   const { s, replace } = useSheet()
   const cloud = useCloud()
+  const campaign = useCampaign()
   const [saved, setSaved] = useState(false)
   const [imported, setImported] = useState(false)
   const timers = useRef<number[]>([])
@@ -36,6 +39,7 @@ export default function App() {
   // V3 saveData (:3931)
   const save = () => {
     persist(JSON.stringify(s))
+    campaign.pushOnSave()
     flash(setSaved)
   }
 
@@ -132,6 +136,8 @@ export default function App() {
           className={t.id === tab ? 'tab-content active' : 'tab-content'}
         />
       ))}
+
+      <CampaignBar campaign={campaign} />
     </div>
   )
 }

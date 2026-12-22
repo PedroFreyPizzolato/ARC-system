@@ -13,7 +13,7 @@ import {
 import type { Sheet } from '../sheet/types'
 
 // V3 FB_CFG (:5674). Mesmo projeto e mesmo banco da V3.
-const FB_CFG = {
+export const FB_CFG = {
   apiKey: 'AIzaSyBczjpKaMPwxwnEZ74SbU4VHMZcs65wA84',
   authDomain: 'intitulations.firebaseapp.com',
   databaseURL: 'https://intitulations-default-rtdb.firebaseio.com',
