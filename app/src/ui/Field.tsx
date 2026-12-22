@@ -42,3 +42,33 @@ export function NumField({ value, onValue, fallback = 0, keepZero = false, onFoc
     />
   )
 }
+
+interface StrNumFieldProps extends Native {
+  value: string
+  onValue: (v: string) => void
+}
+
+// Campo numérico cuja ficha guarda texto (idade, altura, peso, quantidade): a V3 grava o `value` do input
+// (vazio quando não é um número). Mostra o texto cru enquanto tem foco, como o NumField.
+export function StrNumField({ value, onValue, onFocus, onBlur, ...rest }: StrNumFieldProps) {
+  const [raw, setRaw] = useState<string | null>(null)
+  return (
+    <input
+      {...rest}
+      type="number"
+      value={raw ?? value}
+      onFocus={(e) => {
+        setRaw(value)
+        onFocus?.(e)
+      }}
+      onChange={(e) => {
+        setRaw(e.target.value)
+        onValue(e.target.value)
+      }}
+      onBlur={(e) => {
+        setRaw(null)
+        onBlur?.(e)
+      }}
+    />
+  )
+}

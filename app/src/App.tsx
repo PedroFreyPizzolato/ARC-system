@@ -10,6 +10,9 @@ import { useSheet } from './sheet/store'
 import CampaignBar from './ui/CampaignBar'
 import { arcDialog } from './ui/Dialog'
 import Ficha from './ui/tabs/Ficha'
+import Notas from './ui/tabs/Notas'
+import Personagem from './ui/tabs/Personagem'
+import Regras from './ui/tabs/Regras'
 
 const TABS = [
   { id: 'ficha', label: 'FICHA' },
@@ -138,6 +141,9 @@ export default function App() {
           className={t.id === tab ? 'tab-content active' : 'tab-content'}
         >
           {t.id === 'ficha' && <Ficha />}
+          {t.id === 'personagem' && <Personagem />}
+          {t.id === 'regras' && <Regras />}
+          {t.id === 'notas' && <Notas />}
         </div>
       ))}
     </div>
