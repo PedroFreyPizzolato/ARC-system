@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './styles/arc.css'
 import App from './App'
 import { RulesProvider } from './rules/RulesContext'
+import { SheetProvider } from './sheet/store'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RulesProvider>
-      <App />
+      <SheetProvider>
+        <App />
+      </SheetProvider>
     </RulesProvider>
   </StrictMode>,
 )

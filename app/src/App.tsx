@@ -1,4 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { downloadChar } from './logic/download'
+import { loadSheet } from './sheet/defaults'
+import { persist } from './sheet/persist'
+import { useSheet } from './sheet/store'
+import { arcDialog } from './ui/Dialog'
 
 const TABS = [
   { id: 'ficha', label: 'FICHA' },
@@ -14,6 +19,42 @@ type TabId = (typeof TABS)[number]['id']
 
 export default function App() {
   const [tab, setTab] = useState<TabId>('ficha')
+  const { s, replace } = useSheet()
+  const [saved, setSaved] = useState(false)
+  const [imported, setImported] = useState(false)
+  const timers = useRef<number[]>([])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+  const flash = (set: (v: boolean) => void) => {
+    set(true)
+    timers.current.push(window.setTimeout(() => set(false), 2000))
+  }
+
+  // V3 saveData (:3931)
+  const save = () => {
+    persist(JSON.stringify(s))
+    flash(setSaved)
+  }
+
+  // V3 importChar (:3955)
+  const importChar = async (e: ChangeEvent<HTMLInputElement>) => {
+    const input = e.target
+    const file = input.files?.[0]
+    if (!file) return
+    try {
+      const text = await file.text()
+      JSON.parse(text)
+      replace(loadSheet(text))
+      flash(setImported)
+    } catch {
+      void arcDialog({
+        tag: '[ IMPORTAR ]',
+        title: 'Arquivo inválido',
+        sub: 'Não foi possível importar: o arquivo está inválido ou corrompido.',
+        cancel: null,
+      })
+    }
+    input.value = '' // permite reimportar o mesmo arquivo
+  }
 
   return (
     <div className="wrap">
@@ -23,8 +64,32 @@ export default function App() {
           <div className="hdr-logo">ARC V3</div>
           <div className="hdr-sep"></div>
           <div className="hdr-char">
-            <div className="hdr-name" id="hdrName">NOVO PERSONAGEM</div>
+            <div className="hdr-name" id="hdrName">{(s.name || 'NOVO PERSONAGEM').toUpperCase()}</div>
+            {/* V3 updateHeader (:4036) */}
+            <div className="hdr-meta" id="hdrMeta">
+              {`NV.${s.nivel || 0} · ${s.natureza || '—'} · ${s.classe || '—'} · RANK ${s.rank || 'C'}`}
+            </div>
           </div>
+        </div>
+        <div className="hdr-right">
+          <button
+            className="btn btn-gold btn-sm"
+            title="Baixar personagem como arquivo .json"
+            onClick={() => downloadChar(JSON.stringify(s, null, 2))}
+          >
+            [ EXPORTAR ]
+          </button>
+          <label
+            className="btn btn-blue btn-sm"
+            style={{ cursor: 'pointer', ...(imported ? { borderColor: 'var(--green)', color: 'var(--green)' } : {}) }}
+            title="Carregar personagem de um arquivo .json"
+          >
+            [ IMPORTAR ]
+            <input type="file" accept=".json" onChange={importChar} style={{ display: 'none' }} />
+          </label>
+          <button className={saved ? 'btn btn-blue btn-sm saved' : 'btn btn-blue btn-sm'} id="saveBtn" onClick={save}>
+            {saved ? '[ SALVO ✓ ]' : '[ SALVAR ]'}
+          </button>
         </div>
       </header>
 
