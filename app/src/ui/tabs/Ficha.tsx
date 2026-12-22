@@ -1,7 +1,8 @@
 import { Atributos, Pericias, Resumo } from './FichaAtributos'
 import { Acoes, Armadura, ExtrasCombate, Vitais } from './FichaCombate'
+import { AcoesTabela, Dots, Efeitos, TestesMorte } from './FichaStatus'
 
-// Conteúdo de #tab-ficha, na ordem da V3 (:2465-2956). Efeitos, testes de morte e DoTs entram na Task 9.
+// Conteúdo de #tab-ficha, na ordem da V3 (:2465-2956).
 export default function Ficha() {
   return (
     <>
@@ -11,9 +12,14 @@ export default function Ficha() {
           <Vitais />
           <Armadura />
           <ExtrasCombate />
+          <Efeitos />
         </div>
         <div className="col">
-          <Acoes />
+          <Acoes>
+            <AcoesTabela />
+          </Acoes>
+          <TestesMorte />
+          <Dots />
         </div>
       </div>
       <Atributos />
