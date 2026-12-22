@@ -51,7 +51,7 @@ describe('troca de conta durante um envio', () => {
 
     act(() => {
       h.authCb!(user('B')) // troca de conta com o envio de A ainda no ar
-      h.listeners['arc_sheets/B']({ val: () => null }) // reconcile da conta B é ignorado: `pushing`
+      h.listeners['arc_sheets/B']({ val: () => null }) // reconcile da conta B Ã© ignorado: `pushing`
     })
     expect(arcDialog).not.toHaveBeenCalled()
     expect(result.current.label).toBe('ABRINDO FICHA DA NUVEM...')
