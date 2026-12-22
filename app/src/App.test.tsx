@@ -45,6 +45,17 @@ describe('App', () => {
   })
 })
 
+describe('nuvem no cabeçalho', () => {
+  it('sem o SDK iniciado: só neste aparelho e botão de login escondido', () => {
+    const { container } = renderApp()
+    expect(container.querySelector('#cloudLbl')!.textContent).toBe('SÓ NESTE APARELHO')
+    expect(container.querySelector('#cloudDot')!.className).toBe('sync-dot off')
+    const btn = container.querySelector('#cloudBtn') as HTMLElement
+    expect(btn.style.display).toBe('none')
+    expect(btn.textContent).toBe('[ ENTRAR COM GOOGLE ]')
+  })
+})
+
 describe('cabeçalho', () => {
   it('ficha nova mostra os padrões da V3 (updateHeader)', () => {
     const { container } = renderApp()

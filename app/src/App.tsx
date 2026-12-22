@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { useCloud } from './cloud/cloud'
+import EmulatorHook from './cloud/EmulatorHook'
+import { EMULATORS } from './cloud/firebase'
 import { downloadChar } from './logic/download'
 import { loadSheet } from './sheet/defaults'
 import { persist } from './sheet/persist'
@@ -20,6 +23,7 @@ type TabId = (typeof TABS)[number]['id']
 export default function App() {
   const [tab, setTab] = useState<TabId>('ficha')
   const { s, replace } = useSheet()
+  const cloud = useCloud()
   const [saved, setSaved] = useState(false)
   const [imported, setImported] = useState(false)
   const timers = useRef<number[]>([])
@@ -58,6 +62,7 @@ export default function App() {
 
   return (
     <div className="wrap">
+      {EMULATORS && <EmulatorHook />}
       <header>
         <div className="evo-sheen" aria-hidden="true"></div>
         <div className="hdr-left">
@@ -72,6 +77,21 @@ export default function App() {
           </div>
         </div>
         <div className="hdr-right">
+          <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <div className={'sync-dot ' + cloud.state} id="cloudDot"></div>
+            <span id="cloudLbl" role="status" style={{ fontFamily: "'Share Tech Mono',monospace", fontSize: 17 }}>
+              {cloud.label}
+            </span>
+          </div>
+          <button
+            className="btn btn-gold btn-sm"
+            id="cloudBtn"
+            style={cloud.ready ? undefined : { display: 'none' }}
+            title={cloud.title}
+            onClick={cloud.click}
+          >
+            {cloud.button}
+          </button>
           <button
             className="btn btn-gold btn-sm"
             title="Baixar personagem como arquivo .json"

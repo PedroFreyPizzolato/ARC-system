@@ -35,5 +35,12 @@ export function persist(json: string): void {
   } catch {
     ok = false
   }
-  listeners.forEach((cb) => cb(ok, json))
+  // um ouvinte que falha não pode impedir os outros nem quebrar a edição
+  listeners.forEach((cb) => {
+    try {
+      cb(ok, json)
+    } catch (e) {
+      console.error('Ouvinte de persist falhou:', e)
+    }
+  })
 }
