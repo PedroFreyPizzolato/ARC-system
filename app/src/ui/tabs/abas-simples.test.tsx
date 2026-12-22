@@ -280,11 +280,20 @@ describe('Personagem', () => {
         ? ({ width: 0, height: 0, getContext: () => ({ drawImage() {} }), toDataURL: () => small } as unknown as HTMLCanvasElement)
         : realCreate(tag),
     )
+    const writes: string[] = []
+    const realSet = Storage.prototype.setItem
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, k: string, v: string) {
+      if (k === 'arc_v1') writes.push(v)
+      return realSet.call(this, k, v)
+    })
     const { container } = renderApp()
     const file = new File([new Uint8Array(320000)], 'foto.png', { type: 'image/png' })
     await userEvent.upload($(container, '#photoInput'), file)
     await vi.waitFor(() => expect(saved().photo).toBe(small))
-    expect($(container, '#charPhoto').getAttribute('src')).toBe(small)
+    await vi.waitFor(() => expect($(container, '#charPhoto').getAttribute('src')).toBe(small))
+    // o localStorage nunca recebe a foto original (só a reduzida)
+    expect(writes.length).toBeGreaterThan(0)
+    expect(writes.every((w) => w.length < 400000)).toBe(true)
     vi.restoreAllMocks()
   })
 

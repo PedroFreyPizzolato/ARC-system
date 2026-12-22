@@ -1,5 +1,6 @@
 // Aba PERSONAGEM. Markup, ids e classes da V3 (ARC_System_V3.html :2961-3049).
 import { useRef, type ChangeEvent } from 'react'
+import { shrinkPhoto } from '../../logic/photo'
 import { useSheet } from '../../sheet/store'
 import type { Sheet } from '../../sheet/types'
 import { StrNumField } from '../Field'
@@ -26,13 +27,12 @@ function Identidade() {
     </div>
   )
 
-  // V3 handlePhoto (:5402). A redução de foto grande (shrinkPhoto) acontece no SheetProvider, em qualquer
-  // caminho que troque `s.photo` (diferença nº 12), então aqui só lemos o arquivo.
+  // V3 handlePhoto (:5402): reduz a foto antes de gravar, para o localStorage nunca receber a original.
   const onPhoto = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
     const reader = new FileReader()
-    reader.onload = () => set({ photo: String(reader.result) })
+    reader.onload = async () => set({ photo: await shrinkPhoto(String(reader.result)) })
     reader.readAsDataURL(file)
   }
 
