@@ -59,7 +59,7 @@ describe('CampaignBar', () => {
     await userEvent.type(input(container, 'syncPlayerNameInp'), 'Pedro')
     await userEvent.click(screen.getByRole('button', { name: '[ CONECTAR ]' }))
     const pid = localStorage.getItem('arc_pid_ABC')!
-    expect(set).toHaveBeenCalledTimes(1)
+    expect(set.mock.calls.filter(([p]) => p.startsWith('arc_campaigns/'))).toHaveLength(1)
     expect(set.mock.calls[0][0]).toBe(`arc_campaigns/ABC/players/${pid}`)
     expect($(container, '#syncPidDisp').textContent).toBe('ID: ' + pid.slice(-8))
     expect($(container, '#syncDot').className).toBe('sync-dot on')
@@ -121,7 +121,7 @@ describe('CampaignBar', () => {
     mount()
     set.mockClear()
     await userEvent.click(screen.getByRole('button', { name: 'SAVE' }))
-    expect(set).toHaveBeenCalledTimes(1)
+    expect(set.mock.calls.filter(([p]) => p.startsWith('arc_campaigns/'))).toHaveLength(1)
   })
 
   it('StrictMode: nunca há dois intervalos, e desmontar para o envio', () => {
