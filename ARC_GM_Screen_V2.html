@@ -1820,7 +1820,7 @@
     const TBDG = { divino: 'bdg-gold', anciao: 'bdg-pink', mitico: 'bdg-purple', lendario: 'bdg-teal' };
 
     const UI = { section: 'npc', npcId: null, cId: null, artId: null, artTier: 'divino', sessaoId: null, geral: false, playerOpen: {}, playerId: null, armCat: 'arma', armId: null, armPicker: null };
-    let S = { round: 1, cur: 0, combatants: [], combatNotes: '', npcs: [], conceitos: [], artefatos: { divino: [], anciao: [], mitico: [], lendario: [] }, players: [], faccoes: [], locais: [], secretNotes: '', sessoes: [], campaignNotes: '', armaLib: { armas: [], implantes: [] } };
+    let S = { round: 1, cur: 0, combatants: [], combatNotes: '', npcs: [], conceitos: [], artefatos: { divino: [], anciao: [], mitico: [], lendario: [] }, players: [], fbRemovidos: {}, faccoes: [], locais: [], secretNotes: '', sessoes: [], campaignNotes: '', armaLib: { armas: [], implantes: [] } };
 
     function uid() { return Date.now() + Math.floor(Math.random() * 9999) }
     function esc(s) { if (s === null || s === undefined) return ''; return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
@@ -2453,7 +2453,7 @@
       const p = { id: uid(), name: 'Novo Jogador', charName: '', nivel: 0, rank: 'C', natureza: '', hpCur: 10, hpMax: 10, staCur: 5, staMax: 5, san: 100, pi: 0, exposure: 0, crimes: 0, grace: {}, sin: {}, titles: '', notes: '', statusNeg: {}, attrs: { corpo: { forca: [], vigor: [], agilidade: [] }, mente: { habilidade: [], sincronia: [], intelecto: [] }, alma: { conexao: [], entendimento: [] } } };
       S.players.push(p); UI.playerId = p.id; renderApp(); autosave();
     }
-    function removePlayer(id) { arcConfirm('Remover jogador?').then(ok => { if (!ok) return; S.players = S.players.filter(p => p.id !== id); if (UI.playerId === id) UI.playerId = S.players.length ? S.players[0].id : null; renderApp(); autosave() }) }
+    function removePlayer(id) { arcConfirm('Remover jogador?').then(ok => { if (!ok) return; const p = findP(id); if (p && p._fbId) S.fbRemovidos[p._fbId] = p._lastSync; S.players = S.players.filter(p => p.id !== id); if (UI.playerId === id) UI.playerId = S.players.length ? S.players[0].id : null; renderApp(); autosave() }) }
     function pF(id, f, v) { const p = findP(id); if (!p) return; p[f] = v; autosave() }
     function pBar(id, f) {
       const p = findP(id); if (!p) return;
@@ -2823,6 +2823,8 @@
       // For each firebase player, find or create in S.players
       Object.entries(fbPlayers).forEach(([pid, pd]) => {
         if (!pd || !pd._lastSync) return;
+        // Excluído pelo mestre: o registro continua no Firebase, só volta se a ficha enviar dados novos
+        if (pd._lastSync <= S.fbRemovidos[pid]) return;
         let p = S.players.find(x => x._fbId === pid);
         if (!p) {
           // New player — create entry
