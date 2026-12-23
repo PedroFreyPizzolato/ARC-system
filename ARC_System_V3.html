@@ -331,6 +331,11 @@
       transition: border-color .2s
     }
 
+    /* o popup dos subatributos abre para cima e passa do painel: o recorte sobe junto, com os mesmos cantos */
+    .panel:has(.pick-desc) {
+      clip-path: polygon(0 -100vh, calc(100% - 14px) -100vh, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))
+    }
+
     .panel:hover {
       border-color: rgba(var(--acc-rgb), .22)
     }
