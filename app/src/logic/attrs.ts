@@ -51,9 +51,9 @@ export function caTotal(s: Sheet): number {
   return baseCA + cm + (+s.caImplantes || 0) - (+s.caArmadura || 0) + (+s.caOutros || 0)
 }
 
-// V3 updatePericiaBonuses (:4203): 3 por escolha no subatributo; treinada leva a base a 1,5×.
+// V3 updatePericiaBonuses (:4203): 2 por escolha no subatributo; treinada leva a base a 1,5×.
 export function periciaBonus(s: Sheet, p: { name: string; sub: string }): number {
-  const base = getSubCount(s, p.sub) * 3
+  const base = getSubCount(s, p.sub) * 2
   const trained = s.periciaTrained?.[p.name] || false
   const extra = s.periciaExtra?.[p.name] || 0
   return trained ? Math.floor(base * 1.5) + extra : base + extra

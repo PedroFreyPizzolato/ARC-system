@@ -54,10 +54,10 @@ describe('atributos', () => {
     expect(caTotal(sheet({ natureza: 'Humano', caArmadura: 10 }))).toBe(0)
   })
 
-  it('perícia: 3 por escolha; treinada multiplica a base por 1,5 (arredonda para baixo) e soma o extra', () => {
+  it('perícia: 2 por escolha; treinada multiplica a base por 1,5 (arredonda para baixo) e soma o extra', () => {
     const s = sheet({ corpo: 3, corpoPicks: ['forca', 'forca', 'forca'], periciaExtra: { Luta: 2 } })
-    expect(periciaBonus(s, { name: 'Luta', sub: 'forca' })).toBe(9 + 2)
-    expect(periciaBonus({ ...s, periciaTrained: { Luta: true } }, { name: 'Luta', sub: 'forca' })).toBe(13 + 2)
+    expect(periciaBonus(s, { name: 'Luta', sub: 'forca' })).toBe(6 + 2)
+    expect(periciaBonus({ ...s, periciaTrained: { Luta: true } }, { name: 'Luta', sub: 'forca' })).toBe(9 + 2)
     expect(periciaBonus(s, { name: 'Atletismo', sub: 'vigor' })).toBe(0)
   })
 })

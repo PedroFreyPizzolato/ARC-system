@@ -51,7 +51,7 @@ describe('Ficha: atributos', () => {
     expect(saved().corpoPicks).toEqual([])
   })
 
-  it('escolher vigor no Nv.1 do Corpo: bônus de Resistência vai de +0 a +3; escolher de novo desfaz', async () => {
+  it('escolher vigor no Nv.1 do Corpo: bônus de Resistência vai de +0 a +2; escolher de novo desfaz', async () => {
     seed({ corpo: 1, corpoPicks: [null] })
     const { container } = renderApp()
     expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+0')
@@ -59,7 +59,7 @@ describe('Ficha: atributos', () => {
     const vigor = within(row).getAllByRole('button')[1]
     expect(vigor.firstChild!.textContent).toBe('Vigor')
     await userEvent.click(vigor)
-    expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+3')
+    expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+2')
     expect(vigor.classList.contains('sel')).toBe(true)
     expect(saved().corpoPicks).toEqual(['vigor'])
     expect($(container, '#corpo-derived').textContent).toContain('Vigor: 1 (+0)')
@@ -71,13 +71,13 @@ describe('Ficha: atributos', () => {
   it('perícia treinada leva a base a 1,5× e o extra soma', async () => {
     seed({ corpo: 2, corpoPicks: ['vigor', 'vigor'] })
     const { container } = renderApp()
-    expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+6')
+    expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+4')
     await userEvent.click(input(container, 'trained_Resistência'))
-    expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+9')
+    expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+6')
     const extra = input(container, 'extra_Resistência')
     await userEvent.clear(extra)
     await userEvent.type(extra, '2')
-    expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+11')
+    expect($(container, '[id="pbonus_Resistência"]').textContent).toBe('+8')
     expect(saved().periciaExtra['Resistência']).toBe(2)
     expect(saved().periciaTrained['Resistência']).toBe(true)
   })

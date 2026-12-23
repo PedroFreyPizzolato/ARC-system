@@ -1502,7 +1502,7 @@
     let STATUS_NEG = ['Morrendo', 'Terreno Difícil', 'Quebrado', 'Amedrontado', 'Atordoado', 'Membro Quebrado', 'Imobilizado', 'Em Choque', 'Vulnerável', 'Exaustão', 'Exaustão Grave', 'Fraqueza', 'Derrubado', 'Desprotegido', 'Exposto', 'Suprimido', 'Cegueira'];
     let STATUS_POS = ['Fortificado', 'Acelerado', 'Focado', 'Imparável', 'Blindado', 'Energizado', 'Fortalecido', 'Protegido'];
 
-    // ── PERÍCIAS ──  bônus = (pontos no subatributo) × 3 ; Treinado: +50% no total + passiva única (1 a cada 5 níveis)
+    // ── PERÍCIAS ──  bônus = (pontos no subatributo) × 2 ; Treinado: +50% no total + passiva única (1 a cada 5 níveis)
     const PERICIAS = [
       { nome: 'Atletismo', sub: 'forca', t: 'Ao se mover correndo em linha reta por pelo menos 4 metros, recebe +1 em testes de ataque adjacente no fim do movimento.' },
       { nome: 'Luta', sub: 'forca', t: 'Quando desarmado, causa seu Corpo de dano adicional e pode agarrar inimigos com +2 na rolagem.' },
@@ -2255,15 +2255,15 @@
       const pts = {}; allPicks.forEach(p => { if (p) pts[p] = (pts[p] || 0) + 1; });
       const maxT = Math.floor((n.level || 0) / 5);
       const trained = n.pericias || [];
-      let html = `<div class="info-note">Bônus de perícia = pontos no subatributo × 3. A cada 5 níveis você pode ser <b>Treinado</b> em 1 perícia (+50% no bônus total + passiva única). Treinos: <b style="color:var(--gold)">${trained.length}/${maxT}</b>.</div>`;
+      let html = `<div class="info-note">Bônus de perícia = pontos no subatributo × 2. A cada 5 níveis você pode ser <b>Treinado</b> em 1 perícia (+50% no bônus total + passiva única). Treinos: <b style="color:var(--gold)">${trained.length}/${maxT}</b>.</div>`;
       PERICIA_ORDER.forEach(sub => {
         const list = PERICIAS.filter(pe => pe.sub === sub); if (!list.length) return;
         const col = ['forca', 'vigor', 'agilidade'].includes(sub) ? 'var(--blue)' : 'var(--purp)';
         const sp = pts[sub] || 0;
-        html += renderST(`${(SUB_LBL[sub] || sub).toUpperCase()} — ${sp} ponto${sp !== 1 ? 's' : ''} · base +${sp * 3}`, col);
+        html += renderST(`${(SUB_LBL[sub] || sub).toUpperCase()} — ${sp} ponto${sp !== 1 ? 's' : ''} · base +${sp * 2}`, col);
         list.forEach(pe => {
           const isT = trained.includes(pe.nome);
-          const base = sp * 3; const total = isT ? Math.ceil(base * 1.5) : base;
+          const base = sp * 2; const total = isT ? Math.ceil(base * 1.5) : base;
           const canToggle = isT || trained.length < maxT;
           html += `<div class="cls-sk ${isT ? 'sel-gold' : ''}" style="cursor:${canToggle ? 'pointer' : 'not-allowed'};opacity:${canToggle ? 1 : .5}" ${canToggle ? `onclick="togglePericia('${esc(pe.nome).replace(/'/g, "\\'")}')"` : ''}>
         <div class="chk ${isT ? 'on-gold' : ''}">${isT ? '<span class="chk-tick" style="color:#000">✓</span>' : ''}</div>

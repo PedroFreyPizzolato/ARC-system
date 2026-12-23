@@ -4203,7 +4203,7 @@
     function updatePericiaBonuses() {
       PERICIAS_DATA_1.forEach(p => {
         const count = getSubCount(p.sub);
-        const base = count * 3;
+        const base = count * 2;
         const trained = S.periciaTrained?.[p.name] || false;
         const extra = S.periciaExtra?.[p.name] || 0;
         const total = trained ? Math.floor(base * 1.5) + extra : base + extra;
@@ -4212,7 +4212,7 @@
       });
       PERICIAS_DATA_2.forEach(p => {
         const count = getSubCount(p.sub);
-        const base = count * 3;
+        const base = count * 2;
         const trained = S.periciaTrained?.[p.name] || false;
         const extra = S.periciaExtra?.[p.name] || 0;
         const total = trained ? Math.floor(base * 1.5) + extra : base + extra;
