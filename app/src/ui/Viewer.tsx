@@ -15,6 +15,12 @@ export function viewerPath(ver: string): string | null {
   return /^[^/.#$[\]]+\/[^/.#$[\]]+$/.test(ver) ? 'arc_campaign_sheets/' + ver : null
 }
 
+// Qualquer um pode escrever em arc_campaign_sheets: foto só embutida, para um link externo não revelar o IP do Mestre
+export function viewerSheet(json: string) {
+  const s = loadSheet(json)
+  return typeof s.photo === 'string' && s.photo.startsWith('data:image/') ? s : { ...s, photo: '' }
+}
+
 export default function Viewer({ ver }: { ver: string }) {
   const path = viewerPath(ver)
   const [user, setUser] = useState<User | null>()
@@ -33,7 +39,7 @@ export default function Viewer({ ver }: { ver: string }) {
     )
   }, [user, path])
 
-  const s = useMemo(() => (remote ? loadSheet(remote.json) : null), [remote])
+  const s = useMemo(() => (remote ? viewerSheet(remote.json) : null), [remote])
 
   const login = () => {
     signInWithPopup(initFirebase().auth, new GoogleAuthProvider()).catch((e: { code?: string }) => {
