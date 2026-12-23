@@ -1,0 +1,279 @@
+{
+  "saved": {
+    "name": "Espada \"Rubra\"",
+    "nivel": 3,
+    "natureza": "Guerreiro",
+    "classe": "Combatente",
+    "classeEsp": "",
+    "rank": "C",
+    "hpCur": 12,
+    "hpMax": 20,
+    "hpTemp": 0,
+    "staCur": 3,
+    "staMax": 8,
+    "staTemp": 0,
+    "sanCur": 70,
+    "sanMax": 100,
+    "movimento": 8,
+    "stamRed": 0,
+    "pi": 0,
+    "comboSolo": 0,
+    "comboEquipe": 0,
+    "cobertura": 0,
+    "caArmadura": 0,
+    "caImplantes": 0,
+    "caOutros": 0,
+    "critMult": "2×",
+    "critMargin": 20,
+    "danoFisico": "1d6+Corpo",
+    "reducao": 0,
+    "actPadrao": 1,
+    "actBonus": 1,
+    "actMov": 1,
+    "actReacao": 1,
+    "falaMax": 1,
+    "falaCur": 1,
+    "coringaMax": 0,
+    "coringaCur": 0,
+    "deathSuc": 0,
+    "deathMort": 0,
+    "degradacao": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "corpo": 0,
+    "mente": 0,
+    "alma": 0,
+    "corpoPicks": [],
+    "mentePicks": [],
+    "almaPicks": [],
+    "periciaTrained": {
+      "Atletismo": false,
+      "Luta": false,
+      "Agarrar": false,
+      "Intimidação": false,
+      "Resistência": false,
+      "Tolerância": false,
+      "Fôlego": false,
+      "Postura": false,
+      "Acrobacia": false,
+      "Furtividade": false,
+      "Reflexo": false,
+      "Desarme": false,
+      "Pontaria": false,
+      "Pilotagem": false,
+      "Artesanato": false,
+      "Operação": false,
+      "Conhecimento": false,
+      "Investigação": false,
+      "Decifração": false,
+      "Tática": false,
+      "Alinhamento": false,
+      "Manipulação": false,
+      "Presença": false,
+      "Canalização": false
+    },
+    "periciaExtra": {
+      "Atletismo": 0,
+      "Luta": 0,
+      "Agarrar": 0,
+      "Intimidação": 0,
+      "Resistência": 0,
+      "Tolerância": 0,
+      "Fôlego": 0,
+      "Postura": 0,
+      "Acrobacia": 0,
+      "Furtividade": 0,
+      "Reflexo": 0,
+      "Desarme": 0,
+      "Pontaria": 0,
+      "Pilotagem": 0,
+      "Artesanato": 0,
+      "Operação": 0,
+      "Conhecimento": 0,
+      "Investigação": 0,
+      "Decifração": 0,
+      "Tática": 0,
+      "Alinhamento": 0,
+      "Manipulação": 0,
+      "Presença": 0,
+      "Canalização": 0
+    },
+    "weapons": [
+      {
+        "name": "Espada \"Rubra\"",
+        "dmg": "1d8",
+        "crit": "20",
+        "kind": "Corpo a corpo",
+        "arquetipo": "",
+        "identidade": "",
+        "perfil": "",
+        "category": "Normal",
+        "type": "Físico",
+        "durCur": "3",
+        "durMax": "5"
+      }
+    ],
+    "implBli": [],
+    "implSup": [
+      {
+        "name": "<img src=x onerror=alert(1)>",
+        "qual": "Ótimo",
+        "membro": "Braços",
+        "eff": "Efeito \"forte\" & <script>alert(1)</script>",
+        "durCur": "1",
+        "durMax": "2"
+      }
+    ],
+    "implInf": [],
+    "implInt": [],
+    "artifacts": [
+      {
+        "name": "Elmo <i>\"Antigo\"</i>",
+        "cat": "Mítico",
+        "decifrado": true,
+        "desc": "<img src=x onerror=alert(1)>"
+      }
+    ],
+    "dotSang": {
+      "on": false,
+      "stacks": 0,
+      "dmg": "",
+      "dur": ""
+    },
+    "dotQueim": {
+      "on": false,
+      "stacks": 0,
+      "dmg": "",
+      "dur": ""
+    },
+    "dotEnv": {
+      "on": false,
+      "dmg": "",
+      "efeito": ""
+    },
+    "dotExtras": [],
+    "statusNeg": {},
+    "statusPos": {},
+    "titles": [
+      {
+        "name": "<img src=x onerror=alert(1)>",
+        "rank": "C",
+        "skills": [
+          {
+            "name": "Skill 1",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          }
+        ],
+        "quests": [
+          {
+            "desc": "Missão \"x\" <y>",
+            "total": 3,
+            "cur": 1
+          }
+        ]
+      }
+    ],
+    "artifactTitles": [],
+    "fullName": "<img src=x onerror=alert(1)>",
+    "age": "",
+    "gender": "",
+    "height": "",
+    "weight": "",
+    "hair": "",
+    "eyes": "",
+    "skin": "",
+    "marks": "",
+    "photo": "",
+    "personality": "Diz \"oi\" & <b>grita</b>",
+    "dream": "",
+    "bonds": "<img src=x onerror=alert(1)>",
+    "qualities": "",
+    "flaws": "",
+    "classeGeralSel": "",
+    "classeEspSel": "",
+    "multiclass": [
+      {
+        "cls": "",
+        "sk": -1
+      },
+      {
+        "cls": "",
+        "sk": -1
+      }
+    ],
+    "classSkillAcquired": {},
+    "inventory": [
+      {
+        "name": "Espada \"Rubra\"",
+        "type": "Arma",
+        "dmg": "1d8",
+        "action": "Padrão",
+        "qty": "1",
+        "desc": "Lâmina com \"aspas\" e <tags> & ampersand"
+      },
+      {
+        "name": "<img src=x onerror=alert(1)>",
+        "type": "Outro",
+        "dmg": "",
+        "action": "Passiva",
+        "qty": "2",
+        "desc": "<img src=x onerror=alert(1)>"
+      }
+    ],
+    "relations": [
+      {
+        "name": "Mestre \"Kai\"",
+        "rel": "Mentor",
+        "desc": "Sempre diz \"não\" & <b>sai</b>"
+      },
+      {
+        "name": "<img src=x onerror=alert(1)>",
+        "rel": "Rival",
+        "desc": "<img src=x onerror=alert(1)>"
+      }
+    ],
+    "notes": "Nota com \"aspas\", <u>tags</u>, & e <img src=x onerror=alert(1)>"
+  },
+  "payload": {
+    "_playerName": "Teste",
+    "name": "Teste",
+    "charName": "<img src=x onerror=alert(1)>",
+    "nivel": 3,
+    "rank": "C",
+    "natureza": "Guerreiro",
+    "hpCur": 12,
+    "hpMax": 20,
+    "staCur": 3,
+    "staMax": 8,
+    "san": 70,
+    "pi": 0,
+    "ca": 10,
+    "statusNeg": {},
+    "statusPos": {},
+    "grace": {},
+    "sin": {},
+    "titles": "<img src=x onerror=alert(1)>",
+    "attrs": {
+      "corpo": {
+        "forca": [],
+        "vigor": [],
+        "agilidade": []
+      },
+      "mente": {
+        "habilidade": [],
+        "sincronia": [],
+        "intelecto": []
+      },
+      "alma": {
+        "conexao": [],
+        "entendimento": []
+      }
+    },
+    "notes": ""
+  }
+}

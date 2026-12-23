@@ -1,0 +1,389 @@
+{
+  "saved": {
+    "name": "Normaliza",
+    "nivel": 5,
+    "natureza": "Brutamontes",
+    "classe": "Sobrevivente",
+    "classeEsp": "Titã",
+    "rank": "S",
+    "hpCur": 15,
+    "hpMax": 10,
+    "hpTemp": 0,
+    "staCur": 0,
+    "staMax": 5,
+    "staTemp": 3,
+    "sanCur": 100,
+    "sanMax": 100,
+    "movimento": 8,
+    "stamRed": 2,
+    "pi": 0,
+    "comboSolo": 0,
+    "comboEquipe": 0,
+    "cobertura": 0,
+    "caArmadura": 1,
+    "caImplantes": 0,
+    "caOutros": 0,
+    "critMult": "2×",
+    "critMargin": 20,
+    "danoFisico": "1d6+Corpo",
+    "reducao": 4,
+    "actPadrao": 1,
+    "actBonus": 2,
+    "actMov": 1,
+    "actReacao": 1,
+    "falaMax": 1,
+    "falaCur": 1,
+    "coringaMax": 2,
+    "coringaCur": 0,
+    "deathSuc": 0,
+    "deathMort": 0,
+    "degradacao": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "corpo": 3,
+    "mente": 4,
+    "alma": 2,
+    "corpoPicks": [
+      "forca",
+      "vigor",
+      "agilidade"
+    ],
+    "mentePicks": [
+      "habilidade",
+      null,
+      null,
+      null
+    ],
+    "almaPicks": [
+      null,
+      null
+    ],
+    "periciaTrained": {
+      "Luta": true,
+      "Inventada": true,
+      "Atletismo": false,
+      "Agarrar": false,
+      "Intimidação": false,
+      "Resistência": false,
+      "Tolerância": false,
+      "Fôlego": false,
+      "Postura": false,
+      "Acrobacia": false,
+      "Furtividade": false,
+      "Reflexo": false,
+      "Desarme": false,
+      "Pontaria": false,
+      "Pilotagem": false,
+      "Artesanato": false,
+      "Operação": false,
+      "Conhecimento": false,
+      "Investigação": false,
+      "Decifração": false,
+      "Tática": false,
+      "Alinhamento": false,
+      "Manipulação": false,
+      "Presença": false,
+      "Canalização": false
+    },
+    "periciaExtra": {
+      "Luta": 5,
+      "Atletismo": 0,
+      "Inventada": 7,
+      "Agarrar": 0,
+      "Intimidação": 0,
+      "Resistência": 0,
+      "Tolerância": 0,
+      "Fôlego": 0,
+      "Postura": 0,
+      "Acrobacia": 0,
+      "Furtividade": 0,
+      "Reflexo": 0,
+      "Desarme": 0,
+      "Pontaria": 0,
+      "Pilotagem": 0,
+      "Artesanato": 0,
+      "Operação": 0,
+      "Conhecimento": 0,
+      "Investigação": 0,
+      "Decifração": 0,
+      "Tática": 0,
+      "Alinhamento": 0,
+      "Manipulação": 0,
+      "Presença": 0,
+      "Canalização": 0
+    },
+    "weapons": [
+      {
+        "name": "A",
+        "dmg": "",
+        "crit": "20",
+        "kind": "",
+        "arquetipo": "",
+        "identidade": "",
+        "perfil": "",
+        "category": "Normal",
+        "type": "Balístico",
+        "durCur": "",
+        "durMax": ""
+      },
+      {
+        "name": "B",
+        "dmg": "1d4",
+        "crit": "20",
+        "kind": "Corpo a corpo",
+        "arquetipo": "",
+        "identidade": "",
+        "perfil": "",
+        "category": "Normal",
+        "type": "Balístico",
+        "durCur": "3",
+        "durMax": ""
+      }
+    ],
+    "implBli": [
+      {
+        "name": "Placa",
+        "qual": "",
+        "membro": "",
+        "eff": "",
+        "durCur": "",
+        "durMax": ""
+      }
+    ],
+    "implSup": [
+      {
+        "name": "Braço",
+        "qual": "Ótimo",
+        "membro": "Braços",
+        "eff": "x",
+        "durCur": "1",
+        "durMax": "2"
+      }
+    ],
+    "implInf": [],
+    "implInt": [],
+    "artifacts": [
+      {
+        "name": "Anel",
+        "cat": "",
+        "decifrado": false,
+        "desc": ""
+      }
+    ],
+    "dotSang": {
+      "on": true,
+      "stacks": 2,
+      "dmg": "5",
+      "dur": ""
+    },
+    "dotQueim": {
+      "on": false,
+      "stacks": 1,
+      "dmg": "",
+      "dur": ""
+    },
+    "dotEnv": {
+      "on": true,
+      "dmg": "",
+      "efeito": "x"
+    },
+    "dotExtras": [
+      {
+        "effect": "Atordoado",
+        "type": "neg",
+        "dur": "1 turno",
+        "on": false
+      },
+      {
+        "effect": "",
+        "type": "neg",
+        "dur": "5",
+        "on": false
+      }
+    ],
+    "statusNeg": {},
+    "statusPos": {},
+    "titles": [
+      {
+        "name": "Título S",
+        "rank": "S",
+        "skills": [
+          {
+            "name": "Skill 1",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          },
+          {
+            "name": "Skill 2",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          },
+          {
+            "name": "Skill 3",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          },
+          {
+            "name": "Skill 4",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          }
+        ],
+        "quests": [],
+        "evo": 1
+      }
+    ],
+    "artifactTitles": [
+      {
+        "name": "Art",
+        "skills": [
+          {
+            "name": "Skill 1",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          },
+          {
+            "name": "Skill 2",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          },
+          {
+            "name": "Skill 3",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          },
+          {
+            "name": "Skill 4",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          },
+          {
+            "name": "Skill 5",
+            "action": "Passiva",
+            "cost": "",
+            "desc": ""
+          }
+        ]
+      }
+    ],
+    "fullName": "Linha1Linha2",
+    "age": "22",
+    "gender": "",
+    "height": "",
+    "weight": "70.5",
+    "hair": "",
+    "eyes": "",
+    "skin": "",
+    "marks": "",
+    "photo": "",
+    "personality": "p1\np2",
+    "dream": "",
+    "bonds": "",
+    "qualities": "",
+    "flaws": "",
+    "classeGeralSel": "Sobrevivente",
+    "classeEspSel": "Titã",
+    "multiclass": [
+      {
+        "cls": "",
+        "sk": -1
+      },
+      {
+        "cls": "Predador",
+        "sk": 0
+      },
+      {
+        "cls": "Foo",
+        "sk": "9"
+      }
+    ],
+    "classSkillAcquired": {},
+    "inventory": [
+      {
+        "name": "x",
+        "type": "Arma",
+        "dmg": "",
+        "action": "Passiva",
+        "qty": "1",
+        "desc": ""
+      },
+      {
+        "name": "y",
+        "type": "Outro",
+        "dmg": "5",
+        "action": "Bônus",
+        "qty": "3",
+        "desc": "d"
+      }
+    ],
+    "relations": [
+      {
+        "name": "r",
+        "rel": "Aliado",
+        "desc": ""
+      },
+      {
+        "name": "s",
+        "rel": "Rival",
+        "desc": "d"
+      }
+    ],
+    "notes": "n1\nn2\nn3"
+  },
+  "payload": {
+    "_playerName": "Teste",
+    "name": "Teste",
+    "charName": "Linha1Linha2",
+    "nivel": 5,
+    "rank": "S",
+    "natureza": "Brutamontes",
+    "hpCur": 15,
+    "hpMax": 10,
+    "staCur": 0,
+    "staMax": 5,
+    "san": 100,
+    "pi": 0,
+    "ca": 10,
+    "statusNeg": {},
+    "statusPos": {},
+    "grace": {},
+    "sin": {},
+    "titles": "Título S, Art (Artefato)",
+    "attrs": {
+      "corpo": {
+        "forca": [
+          1
+        ],
+        "vigor": [
+          2
+        ],
+        "agilidade": [
+          3
+        ]
+      },
+      "mente": {
+        "habilidade": [
+          1
+        ],
+        "sincronia": [],
+        "intelecto": []
+      },
+      "alma": {
+        "conexao": [],
+        "entendimento": []
+      }
+    },
+    "notes": ""
+  }
+}

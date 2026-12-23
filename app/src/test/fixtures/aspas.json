@@ -1,0 +1,101 @@
+{
+  "name": "Espada \"Rubra\"",
+  "nivel": 3,
+  "natureza": "Guerreiro",
+  "classe": "Combatente",
+  "rank": "C",
+  "hpCur": 12,
+  "hpMax": 20,
+  "staCur": 3,
+  "staMax": 8,
+  "sanCur": 70,
+  "sanMax": 100,
+  "fullName": "<img src=x onerror=alert(1)>",
+  "personality": "Diz \"oi\" & <b>grita</b>",
+  "bonds": "<img src=x onerror=alert(1)>",
+  "weapons": [
+    {
+      "name": "Espada \"Rubra\"",
+      "dmg": "1d8",
+      "crit": "20",
+      "kind": "Corpo a corpo",
+      "arquetipo": "",
+      "identidade": "",
+      "perfil": "",
+      "category": "Normal",
+      "type": "Físico",
+      "durCur": "3",
+      "durMax": "5"
+    }
+  ],
+  "implSup": [
+    {
+      "name": "<img src=x onerror=alert(1)>",
+      "qual": "Ótimo",
+      "membro": "Braços",
+      "eff": "Efeito \"forte\" & <script>alert(1)</script>",
+      "durCur": "1",
+      "durMax": "2"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "Elmo <i>\"Antigo\"</i>",
+      "cat": "Mítico",
+      "decifrado": true,
+      "desc": "<img src=x onerror=alert(1)>"
+    }
+  ],
+  "inventory": [
+    {
+      "name": "Espada \"Rubra\"",
+      "type": "Arma",
+      "dmg": "1d8",
+      "action": "Padrão",
+      "qty": "1",
+      "desc": "Lâmina com \"aspas\" e <tags> & ampersand"
+    },
+    {
+      "name": "<img src=x onerror=alert(1)>",
+      "type": "Outro",
+      "dmg": "",
+      "action": "Passiva",
+      "qty": "2",
+      "desc": "<img src=x onerror=alert(1)>"
+    }
+  ],
+  "relations": [
+    {
+      "name": "Mestre \"Kai\"",
+      "rel": "Mentor",
+      "desc": "Sempre diz \"não\" & <b>sai</b>"
+    },
+    {
+      "name": "<img src=x onerror=alert(1)>",
+      "rel": "Rival",
+      "desc": "<img src=x onerror=alert(1)>"
+    }
+  ],
+  "titles": [
+    {
+      "name": "<img src=x onerror=alert(1)>",
+      "rank": "C",
+      "skills": [
+        {
+          "name": "Skill 1",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        }
+      ],
+      "quests": [
+        {
+          "desc": "Missão \"x\" <y>",
+          "total": 3,
+          "cur": 1
+        }
+      ]
+    }
+  ],
+  "notes": "Nota com \"aspas\", <u>tags</u>, & e <img src=x onerror=alert(1)>"
+}

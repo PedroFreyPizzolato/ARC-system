@@ -1,0 +1,187 @@
+{
+  "name": "Normaliza",
+  "nivel": 5,
+  "natureza": "Brutamontes",
+  "classe": "Sobrevivente",
+  "classeEsp": "Titã",
+  "rank": "S",
+  "hpCur": "15",
+  "hpMax": 0,
+  "hpTemp": null,
+  "staCur": "abc",
+  "staMax": 0,
+  "staTemp": "3",
+  "sanCur": "",
+  "sanMax": 0,
+  "movimento": 0,
+  "stamRed": "2",
+  "caArmadura": "1",
+  "caImplantes": null,
+  "caOutros": "x",
+  "critMult": null,
+  "critMargin": 0,
+  "danoFisico": null,
+  "reducao": "4",
+  "actPadrao": 0,
+  "actBonus": "2",
+  "actMov": null,
+  "actReacao": 0,
+  "falaMax": 0,
+  "coringaMax": 2,
+  "corpo": 3,
+  "mente": 4,
+  "alma": 2,
+  "corpoPicks": [
+    "forca",
+    "vigor",
+    "agilidade",
+    "forca",
+    "vigor"
+  ],
+  "mentePicks": [
+    "habilidade"
+  ],
+  "almaPicks": [],
+  "periciaTrained": {
+    "Luta": true,
+    "Inventada": true
+  },
+  "periciaExtra": {
+    "Luta": "5",
+    "Atletismo": "x",
+    "Inventada": 7
+  },
+  "weapons": [
+    {
+      "name": "A"
+    },
+    {
+      "name": "B",
+      "dmg": "1d4",
+      "crit": 0,
+      "kind": "Corpo a corpo",
+      "durCur": 3,
+      "durMax": "x",
+      "extra": "some"
+    }
+  ],
+  "implBli": [
+    {
+      "name": "Placa"
+    }
+  ],
+  "implSup": [
+    {
+      "name": "Braço",
+      "qual": "Ótimo",
+      "membro": "Braços",
+      "eff": "x",
+      "durCur": 1,
+      "durMax": 2,
+      "lixo": true
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "Anel"
+    }
+  ],
+  "dotSang": {
+    "on": true,
+    "stacks": 2,
+    "dmg": 5
+  },
+  "dotQueim": {
+    "on": false,
+    "stacks": 1
+  },
+  "dotEnv": {
+    "on": true,
+    "dmg": "",
+    "efeito": "x"
+  },
+  "dotExtras": [
+    {
+      "effect": "Atordoado",
+      "type": "neg",
+      "dur": "1 turno",
+      "on": true
+    },
+    {
+      "effect": "",
+      "type": "",
+      "dur": 5
+    }
+  ],
+  "titles": [
+    {
+      "name": "Título S",
+      "rank": "S",
+      "skills": [
+        {
+          "name": "Skill 1",
+          "action": "Passiva",
+          "cost": "",
+          "desc": ""
+        }
+      ],
+      "quests": [],
+      "evo": 1
+    }
+  ],
+  "artifactTitles": [
+    {
+      "name": "Art",
+      "skills": []
+    }
+  ],
+  "fullName": "Linha1\nLinha2",
+  "age": 22,
+  "height": "abc",
+  "weight": 70.5,
+  "personality": "p1\r\np2",
+  "notes": "n1\r\nn2\rn3",
+  "classeGeralSel": "Sobrevivente",
+  "classeEspSel": "Titã",
+  "multiclass": [
+    {
+      "cls": "",
+      "sk": 3
+    },
+    {
+      "cls": "Predador",
+      "sk": 0
+    },
+    {
+      "cls": "Foo",
+      "sk": "9"
+    }
+  ],
+  "inventory": [
+    {
+      "name": "x",
+      "type": "",
+      "action": "",
+      "qty": 0
+    },
+    {
+      "name": "y",
+      "type": "Outro",
+      "dmg": 5,
+      "action": "Bônus",
+      "qty": "3",
+      "desc": "d"
+    }
+  ],
+  "relations": [
+    {
+      "name": "r",
+      "rel": ""
+    },
+    {
+      "name": "s",
+      "rel": "Rival",
+      "desc": "d"
+    }
+  ]
+}
