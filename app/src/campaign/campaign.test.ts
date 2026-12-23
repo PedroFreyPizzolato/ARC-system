@@ -105,6 +105,33 @@ describe('conectar', () => {
   })
 })
 
+describe('ficha completa para o Mestre', () => {
+  const fichas = (set: ReturnType<typeof setup>['set']) => set.mock.calls.filter(([p]) => p.startsWith('arc_campaign_sheets/'))
+
+  it('vai inteira depois do resumo e só de novo quando muda', async () => {
+    const { camp, set, setSheet } = setup()
+    camp.connect('abc', 'Pedro')
+    await vi.advanceTimersByTimeAsync(0)
+    const pid = localStorage.getItem('arc_pid_ABC')!
+    expect(fichas(set)).toEqual([[`arc_campaign_sheets/ABC/${pid}`, { json: JSON.stringify(PLAYER), at: 1_700_000_000_000 }]])
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(fichas(set)).toHaveLength(1)
+    setSheet({ ...PLAYER, notes: 'segredo' })
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(fichas(set)).toHaveLength(2)
+  })
+
+  it('falhar não muda o estado da campanha, e tenta de novo no próximo envio', async () => {
+    const { camp, set, last } = setup()
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    set.mockImplementation((p) => (p.startsWith('arc_campaign_sheets/') ? Promise.reject(new Error('negado')) : Promise.resolve()))
+    camp.connect('abc', 'Pedro')
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(last().state).toBe('on')
+    expect(fichas(set)).toHaveLength(2)
+  })
+})
+
 describe('validação (mesmos textos da V3)', () => {
   it('sem configuração do Firebase pede a configuração', () => {
     localStorage.removeItem('arc_fb_config')

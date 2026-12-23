@@ -11,7 +11,7 @@ export interface SheetApi {
   replace(s: Sheet): void
 }
 
-const SheetContext = createContext<SheetApi | null>(null)
+export const SheetContext = createContext<SheetApi | null>(null)
 
 // onLoaded: chamado uma vez com a ficha carregada (JSON), quando o persist já está ligado e antes de qualquer edição
 // pendente ser gravada; é por onde a nuvem começa (ver cloud.ts startCloud).

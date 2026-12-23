@@ -12,6 +12,18 @@
         }
       }
     },
+    "arc_campaign_sheets": {
+      "$room": {
+        "$pid": {
+          ".read": "auth !== null && root.child('arc_gms').child(auth.uid).val() === true",
+          ".write": "newData.exists()",
+          ".validate": "newData.hasChildren(['json', 'at'])",
+          "json": { ".validate": "newData.isString() && newData.val().length < 6000000" },
+          "at": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
     "arc_sheets": {
       "$uid": {
         ".read": "auth !== null && auth.uid === $uid",

@@ -33,9 +33,10 @@ describe('SALVAR com a campanha', () => {
     )
     expect(setMock).toHaveBeenCalledTimes(1) // envio imediato da reconexão
     await userEvent.click(screen.getByRole('button', { name: /^\[ SALVAR \]$/ }))
-    expect(setMock).toHaveBeenCalledTimes(2)
-    expect(setMock.mock.calls[1][0]).toMatch(/^arc_campaigns\/MESA\/players\/player_/)
-    expect((setMock.mock.calls[1][1] as { name: string }).name).toBe('Ana')
+    // o outro envio é o da ficha completa (arc_campaign_sheets)
+    const resumos = setMock.mock.calls.filter(([p]) => /^arc_campaigns\/MESA\/players\/player_/.test(p as string))
+    expect(resumos).toHaveLength(2)
+    expect((resumos[1][1] as { name: string }).name).toBe('Ana')
   })
 
   it('desconectado, SALVAR não envia', async () => {

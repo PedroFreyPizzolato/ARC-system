@@ -61,7 +61,7 @@ export function createCampaign(deps: CampaignDeps): Campaign {
   let view = OFFLINE_VIEW
   let sender: Sender | null = null
   let timer: ReturnType<typeof setInterval> | undefined
-  let conn: { room: string; pid: string; token: number } | null = null
+  let conn: { room: string; pid: string; token: number; sheetSent?: string } | null = null
   let token = 0
   let disposed = false
 
@@ -69,6 +69,20 @@ export function createCampaign(deps: CampaignDeps): Campaign {
     if (disposed) return
     view = { ...view, ...patch }
     deps.onChange(view)
+  }
+
+  // Ficha inteira, para o Mestre abrir em ?ver=SALA/pid (só ele lê, ver database.rules.json). Vai como texto pelo
+  // mesmo motivo da nuvem (cloud.ts) e só quando muda, porque leva a foto. Falhar aqui não derruba o resumo.
+  const pushSheet = (s: Sheet) => {
+    const c = conn!
+    const json = JSON.stringify(s)
+    if (json === c.sheetSent) return
+    sender!(`arc_campaign_sheets/${c.room}/${c.pid}`, { json, at: Date.now() }).then(
+      () => {
+        c.sheetSent = json
+      },
+      (err: unknown) => console.error('Ficha completa não enviada:', err),
+    )
   }
 
   // V3 pushToFirebase (:5784). `name` vazio cai no nome guardado, depois no da ficha.
@@ -82,7 +96,9 @@ export function createCampaign(deps: CampaignDeps): Campaign {
       const payload = buildGMPayload(s, name || localStorage.getItem('arc_sync_name') || s.name || 'Player', Date.now())
       Promise.resolve(sender!(`arc_campaigns/${room}/players/${pid}`, payload)).then(
         () => {
-          if (!stale()) show({ state: 'on', msg: `SINCRONIZADO ✓ → ${room} | ${new Date().toLocaleTimeString('pt-BR')}` })
+          if (stale()) return
+          show({ state: 'on', msg: `SINCRONIZADO ✓ → ${room} | ${new Date().toLocaleTimeString('pt-BR')}` })
+          pushSheet(s)
         },
         (err: unknown) => {
           console.error('Push error:', err)

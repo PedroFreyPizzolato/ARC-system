@@ -707,11 +707,16 @@
       color: var(--txt);
       font-family: 'Orbitron', monospace;
       font-size: 20px;
-      width: 48px;
+      min-width: 48px;
       text-align: center;
       outline: none;
       padding: 1px 3px
     }
+
+    /* Cresce com o conteúdo, sem setas, que comem espaço e cortam os dígitos (igual à ficha) */
+    .bar-inp { field-sizing: content; -moz-appearance: textfield; appearance: textfield }
+    .bar-inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0 }
+    @supports not (field-sizing: content) { .bar-inp { width: 96px } }
 
     .bar-sep {
       color: var(--txt-d);
@@ -1275,6 +1280,36 @@
       transition: all .1s;
       display: inline-block
     }
+
+    /* Popup da habilidade de cada ponto, igual ao .pick-desc da ficha */
+    .ap-row { position: relative }
+
+    .ap-desc {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 4px);
+      width: 100%;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      background: #020408;
+      border: 1px solid rgba(0, 212, 255, .5);
+      color: rgba(224, 247, 255, .65);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 15px;
+      letter-spacing: .5px;
+      transition: all .25s;
+      pointer-events: none
+    }
+
+    .ap-p .ap-desc { border-color: rgba(168, 85, 247, .5) }
+    .ap-g .ap-desc { border-color: rgba(245, 158, 11, .5) }
+    .ap:hover .ap-desc { visibility: visible; opacity: 1 }
+    .ap-desc span { padding: 6px 8px }
+    .ap-desc .ap-desc-name { color: var(--txt); font-size: 17px; padding-bottom: 0 }
+    .ap-desc .ap-desc-act { border-bottom: 1px solid rgba(0, 212, 255, .25) }
 
     .ap:hover {
       border-color: rgba(0, 212, 255, .45)
@@ -1865,6 +1900,7 @@
     // ── SYNC: efeitos do Doc → Firebase → GM Screen (fallback embutido/cache) ──
     // effectNames = cópia fiel de tools/rules-parser/adapters.js. Mudou uma, mude nas duas.
     const FB_RULES_URL = 'https://intitulations-default-rtdb.firebaseio.com/arc_rules.json';
+    let SUBATTRS = {}; // habilidades de cada subatributo (só do Firebase/cache), para o popup dos pontos
     function effectNames(section) {
       if (!section || !Array.isArray(section.items)) return null;
       const names = section.items.map(function (i) { return i.name; }).filter(Boolean);
@@ -1887,6 +1923,7 @@
       } catch (e) { /* offline/timeout: usa cache/embutido */ }
       if (!data) { try { data = JSON.parse(localStorage.getItem('arc_gm_rules_cache') || 'null'); } catch (e) { } }
       if (!data) return;
+      if (data.subattrs) SUBATTRS = data.subattrs;
       try { if (data.systems) applyEffects(data.systems); }
       catch (e) { console.warn('[sync] falha ao aplicar efeitos, mantendo embutido:', e); }
     }
@@ -2466,6 +2503,12 @@
     function changeSin(id, s, d) { const p = findP(id); if (!p) return; if (!p.sin) p.sin = {}; p.sin[s] = Math.max(0, (p.sin[s] || 0) + d); autosave(); st(`sv_${id}_${s}`, p.sin[s]) }
     function changePI(id, d) { const p = findP(id); if (!p) return; p.pi = Math.max(0, Math.min(3, (p.pi || 0) + d)); const w = document.getElementById(`pips_${id}`); if (w) w.innerHTML = [0, 1, 2].map(i => `<div class="pi-pip ${i < p.pi ? 'on' : ''}"></div>`).join(''); autosave() }
     function pStatus(id, s) { const p = findP(id); if (!p) return; if (!p.statusNeg) p.statusNeg = {}; p.statusNeg[s] = !p.statusNeg[s]; const el = document.getElementById(`pchip_${id}_${s}`); if (el) el.classList.toggle('neg-on', !!p.statusNeg[s]); autosave() }
+    // Ficha completa, só leitura, no site: exige login com a conta do Mestre
+    function openPlayerSheet(id) {
+      const p = findP(id), room = GMF.roomCode || localStorage.getItem('arc_gm_sync_room');
+      if (!room) { gmSetStatus('err', 'Conecte à campanha em [ MONITORAR ] para abrir a ficha'); return; }
+      window.open('https://intitulations.web.app/?ver=' + encodeURIComponent(room + '/' + p._fbId), '_blank', 'noopener');
+    }
     function addPlayerToCombat(id) {
       const p = findP(id); if (!p) return;
       S.combatants.push({ id: uid(), name: p.charName || p.name, init: Math.floor(Math.random() * 20) + 1, hpMax: p.hpMax || 10, hpCur: p.hpCur ?? (p.hpMax || 10), ca: p.ca || 10, flags: ['PLAYER'] });
@@ -2486,11 +2529,15 @@
       if (Array.isArray(v)) return v;
       return [];
     }
+    function apDescHtml(sk) {
+      if (!sk) return '<span>Sem habilidade</span>';
+      return `<span class="ap-desc-name">${esc(sk.name)}</span><span class="ap-desc-act">(${esc(sk.action)})${sk.cost ? ` [${esc(sk.cost)}]` : ''}</span><span>${esc(sk.desc)}</span>`;
+    }
     function makePips(pid, attr, sub, selected, max, cls) {
       const s = new Set(selected);
       return Array.from({ length: max }, (_, i) => {
         const n = i + 1;
-        return `<div class="ap ${cls} ${s.has(n) ? 'ap-on' : ''}" onclick="pAttr(${pid},'${attr}','${sub}',${n})"></div>`;
+        return `<div class="ap ${cls} ${s.has(n) ? 'ap-on' : ''}" onclick="pAttr(${pid},'${attr}','${sub}',${n})"><div class="ap-desc">${apDescHtml(SUBATTRS[sub]?.[i])}</div></div>`;
       }).join('');
     }
     function pAttr(pid, attr, sub, n) {
@@ -2520,7 +2567,7 @@
           const arr = getAttrArr(p, attr.key, sub.k);
           h += `<div style="margin-bottom:10px">`;
           h += `<div style="margin-bottom:4px"><span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--txt-d);letter-spacing:1px">${sub.lbl}</span></div>`;
-          h += `<div id="apips_${p.id}_${attr.key}_${sub.k}" style="display:flex;gap:2px;flex-wrap:wrap">${makePips(p.id, attr.key, sub.k, arr, attr.max, attr.cls)}</div>`;
+          h += `<div id="apips_${p.id}_${attr.key}_${sub.k}" class="ap-row" style="display:flex;gap:2px;flex-wrap:wrap">${makePips(p.id, attr.key, sub.k, arr, attr.max, attr.cls)}</div>`;
           h += `</div>`;
         });
         h += `</div>`;
@@ -2543,6 +2590,7 @@
       </div>
     </div>
     <div class="d-acts">
+      ${p._fbId ? `<button class="btn btn-blue btn-sm" onclick="openPlayerSheet(${p.id})">[ VER FICHA ]</button>` : ''}
       <button class="btn btn-red btn-sm" onclick="addPlayerToCombat(${p.id})">▶ AO COMBATE</button>
       <button class="btn btn-sm" style="border-color:rgba(239,68,68,.25);color:rgba(239,68,68,.45)" onclick="removePlayer(${p.id})">[ DELETAR ]</button>
     </div>

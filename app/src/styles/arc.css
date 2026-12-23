@@ -642,6 +642,10 @@
       cursor: not-allowed
     }
 
+    /* Visão do Mestre: o fieldset trava a ficha, mas ela aparece como o jogador a vê */
+    .sheet-fs { display: contents }
+    .sheet-fs :is(.inp, .btn, .cost-inp):disabled:not([disabled]) { opacity: 1; cursor: default }
+
     select.inp option {
       background: #0a0f1a;
       color: var(--txt)
